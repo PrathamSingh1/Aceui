@@ -1,0 +1,1 @@
+import {ArtGallery} from "./_art/art-gallery";export default ArtGallery
