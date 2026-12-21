@@ -1,27 +1,24 @@
-export interface ComponentItem {
-    name: string;
-    slug: string;
-    description: string;
-    componentName: string;
-    isNew?: boolean;
-}
-
-export interface ComponentCategory {
-    name: string;
-    items: ComponentItem[];
-}
-
-export const COMPONENT_CATEGORIES: ComponentCategory[] = [
-    {
-        name: "Buttons",
-        items: [
-            { name: "Glass Premium Button", slug: "glass-premium-button", description: "Glossy gradient button with soft glow and gradient", componentName: "glass-premium-button", isNew: true },
-            { name: "Shadow Button", slug: "shadow-button", description: "Shadow button with inner shadow and box shadow", componentName: "shadow-button", isNew: true },
-            { name: "Blue Tonned Button", slug: "blue-tonned-button", description: "Blue Gradient button with layerd shadow", componentName: "blue-tonned-button", isNew: true },
-        ],
-    },
-];
-
+import registry from "../../registry.json";
+export const COMPONENT_CATEGORIES = Array.from(
+  new Set(registry.items.map((item) => item.files[0].path.split("/")[2])),
+).map((slug) => ({
+  slug,
+  name: slug.replaceAll("-", " ").replace(/\b\w/g, (c) => c.toUpperCase()),
+  items: registry.items
+    .filter((item) => item.files[0].path.split("/")[2] === slug)
+    .map((item) => ({
+      name: item.title,
+      slug: item.name,
+      description: item.description,
+      componentName: item.name,
+      path: item.files[0].path,
+      isNew: true,
+    })),
+}));
+export type ComponentCategory = (typeof COMPONENT_CATEGORIES)[number];
+export type ComponentItem = ComponentCategory["items"][number];
 export const COMPONENT_BY_SLUG = new Map(
-    COMPONENT_CATEGORIES.flatMap((cat) => cat.items.map((item) => [item.slug, item] as const))
+  COMPONENT_CATEGORIES.flatMap((cat) =>
+    cat.items.map((item) => [item.slug, item] as const),
+  ),
 );
