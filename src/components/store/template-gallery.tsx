@@ -39,7 +39,7 @@ export function TemplateGallery({
             className={
               wide
                 ? "h-auto w-full rounded-xl"
-                : "h-full w-full rounded-xl bg-white object-contain"
+                : "aspect-[8/5] h-auto w-full rounded-xl bg-white object-contain"
             }
           />
         </button>

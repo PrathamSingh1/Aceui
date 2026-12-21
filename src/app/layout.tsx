@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
+import { DevToolbar } from "@/components/dev-toolbar";
 import { Navbar } from "@/components/layout/navbar";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -23,6 +24,7 @@ export default function RootLayout({
         <ThemeProvider>
           <Navbar />
           {children}
+          {process.env.NODE_ENV === "development" && <DevToolbar />}
         </ThemeProvider>
       </body>
     </html>

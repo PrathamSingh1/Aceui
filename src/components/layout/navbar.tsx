@@ -13,6 +13,7 @@ import React, { useSyncExternalStore } from "react";
 import { GithubLogo } from "../icons/icons";
 import { useTheme } from "next-themes";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Button } from "./button";
 
 const subscribe = () => () => {};
@@ -24,6 +25,9 @@ export function Navbar() {
     () => true,
     () => false,
   );
+
+  const pathname = usePathname();
+  if (pathname.startsWith("/template-preview/") || pathname.startsWith("/preview/")) return null;
 
   if (!mounted) {
     return <button className="h-5 w-5" aria-label="Toggle theme"></button>;

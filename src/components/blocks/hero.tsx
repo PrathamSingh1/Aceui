@@ -204,10 +204,13 @@ export function Hero({ slug }: { slug: string }) {
                 key={i}
                 style={{
                   height:
-                    8 +
-                    Math.abs(Math.sin(i * 0.62 + index) * Math.cos(i * 0.12)) *
-                      75 +
-                    "%",
+                    Math.round(
+                      8 +
+                        Math.abs(
+                          Math.sin(i * 0.62 + index) * Math.cos(i * 0.12),
+                        ) *
+                          75,
+                    ) + "%",
                   width: ".55cqw",
                   background:
                     brand === "Cadence"

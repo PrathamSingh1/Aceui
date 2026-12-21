@@ -42,7 +42,7 @@ export function TemplateDetail({
             <div className="flex flex-wrap gap-2">
               <BuyNow details={details} />
               <a
-                href={url}
+                href={"/template-preview/" + product.slug}
                 target="_blank"
                 rel="noopener"
                 className="inline-flex items-center gap-2 rounded-xl border border-neutral-200 bg-neutral-100 px-4 py-3 font-semibold dark:border-neutral-700 dark:bg-neutral-900"
