@@ -8,16 +8,12 @@ import { CodeBlock } from "@/components/ui/code-block";
 interface ComponentPreviewPanelProps {
   installCommand: string;
   sourceCode: string;
-  componentName: string;
-  slug: string;
   children: React.ReactNode;
 }
 
 export function ComponentPreviewPanel({
   installCommand,
   sourceCode,
-  componentName,
-  slug,
   children,
 }: ComponentPreviewPanelProps) {
   const [tab, setTab] = useState<"preview" | "code">("preview");
@@ -33,7 +29,7 @@ export function ComponentPreviewPanel({
   // ── FULLSCREEN MODE ──────────────────────────────────────────
   if (isExpanded) {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black">
+      <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black">
         {/* Only element: floating minimize button in top-right */}
         <button
           onClick={() => setIsExpanded(false)}
@@ -78,8 +74,8 @@ export function ComponentPreviewPanel({
         </div>
 
         {/* CLI bar with copy + expand */}
-        <div className="rounded-xl bg-neutral-200 p-1 dark:bg-[#171717]">
-          <div className="flex max-w-fit min-w-[260px] flex-1 items-center justify-between gap-2 rounded-lg border border-neutral-200 bg-neutral-100 px-2 py-1 dark:border-neutral-800 dark:bg-neutral-900">
+        <div className="min-w-0 max-w-full rounded-xl bg-neutral-200 p-1 dark:bg-[#171717]">
+          <div className="flex max-w-full min-w-0 flex-1 items-center justify-between gap-2 rounded-lg border border-neutral-200 bg-neutral-100 px-2 py-1 dark:border-neutral-800 dark:bg-neutral-900">
             <code className="truncate font-mono text-xs text-neutral-600 dark:text-neutral-300">
               {installCommand}
             </code>
