@@ -1,3 +1,4 @@
+import generated from "./registry-docs.generated.json";
 export interface ComponentDocData {
   dependencies: string;
   includeUtils?: boolean;
@@ -11,6 +12,7 @@ export interface ComponentDocData {
 }
 
 export const COMPONENT_DOCS: Record<string, ComponentDocData> = {
+  ...generated,
   "book-a-demo-button": {
     dependencies: "npm install clsx tailwind-merge",
     includeUtils: true,

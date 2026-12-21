@@ -1,0 +1,32 @@
+{
+  "book-a-demo-button": {
+    "dependencies": "npm install clsx tailwind-merge",
+    "includeUtils": true,
+    "usageCode": "import Component from \"@/components/ui/book-a-demo-button\"\n\nexport function Demo() {\n  return <Component />\n}",
+    "props": []
+  },
+  "blue-tonned-button": {
+    "dependencies": "npm install clsx tailwind-merge",
+    "includeUtils": true,
+    "usageCode": "import Component from \"@/components/ui/blue-tonned-button\"\n\nexport function Demo() {\n  return <Component />\n}",
+    "props": []
+  },
+  "shadow-button": {
+    "dependencies": "npm install clsx tailwind-merge",
+    "includeUtils": true,
+    "usageCode": "import Component from \"@/components/ui/shadow-button\"\n\nexport function Demo() {\n  return <Component />\n}",
+    "props": []
+  },
+  "glass-premium-button": {
+    "dependencies": "npm install clsx tailwind-merge",
+    "includeUtils": true,
+    "usageCode": "import Component from \"@/components/ui/glass-premium-button\"\n\nexport function Demo() {\n  return <Component />\n}",
+    "props": []
+  },
+  "bevel-button": {
+    "dependencies": "npm install clsx tailwind-merge",
+    "includeUtils": true,
+    "usageCode": "import Component from \"@/components/ui/bevel-button\"\n\nexport function Demo() {\n  return <Component />\n}",
+    "props": []
+  }
+}

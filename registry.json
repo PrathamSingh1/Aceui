@@ -50,6 +50,18 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "bevel-button",
+      "type": "registry:ui",
+      "title": "Bevel Button",
+      "description": "A rotating gradient rim and inset shadows give this button a beveled edge.",
+      "files": [
+        {
+          "path": "src/registry/buttons/bevel-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

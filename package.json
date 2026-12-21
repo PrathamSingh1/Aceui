@@ -3,12 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "node scripts/build-registry.mjs --dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "prebuild": "npm run registry:build",
-    "registry:build": "node scripts/build-registry.mjs"
+    "registry:build": "node scripts/build-registry.mjs",
+    "registry:sync": "node scripts/build-registry.mjs",
+    "registry:watch": "node scripts/build-registry.mjs --watch",
+    "registry:check": "node scripts/build-registry.mjs --check",
+    "registry:test": "node --test scripts/registry.test.mjs"
   },
   "dependencies": {
     "@tabler/icons-react": "^3.44.0",
