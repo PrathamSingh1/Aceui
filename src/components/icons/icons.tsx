@@ -1,12 +1,13 @@
 export const GartnerLogo = (props: React.SVGProps<SVGSVGElement>) => {
   return (
     <svg
+      {...props}
       width="15"
       height="14"
       viewBox="0 0 15 14"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      {...props}
+      
     >
       <path
         d="M13.0796 4.13337H10.9872C11.0436 3.80506 11.2469 3.6213 11.6585 3.41304L12.0432 3.21703C12.7317 2.86421 13.0992 2.46484 13.0992 1.81311C13.0992 1.40394 12.94 1.08052 12.6239 0.847762C12.3078 0.615001 11.9354 0.499845 11.4993 0.499845C11.1619 0.495878 10.8307 0.590391 10.5462 0.771809C10.2595 0.948217 10.0464 1.17608 9.91406 1.46029L10.5192 2.06792C10.7545 1.5926 11.095 1.35984 11.5434 1.35984C11.9232 1.35984 12.1559 1.55585 12.1559 1.82781C12.1559 2.05567 12.0432 2.24433 11.6071 2.46484L11.3596 2.5849C10.8231 2.85686 10.4506 3.16803 10.235 3.52084C10.0194 3.87366 9.91406 4.31713 9.91406 4.85371V5.00072H13.0796V4.13337Z"
@@ -24,9 +25,10 @@ export const GartnerLogo = (props: React.SVGProps<SVGSVGElement>) => {
   );
 };
 
-export const DownloadLogo = (props: React.SVGProps<SVGAElement>) => {
+export const DownloadLogo = (props: React.SVGProps<SVGSVGElement>) => {
   return (
     <svg
+      {...props}
       xmlns="http://www.w3.org/2000/svg"
       width="24"
       height="24"
@@ -46,9 +48,10 @@ export const DownloadLogo = (props: React.SVGProps<SVGAElement>) => {
   );
 };
 
-export const ChevronDownLogo = (props: React.SVGProps<SVGAElement>) => {
+export const ChevronDownLogo = (props: React.SVGProps<SVGSVGElement>) => {
   return (
     <svg
+      {...props}
       xmlns="http://www.w3.org/2000/svg"
       width="24"
       height="24"
@@ -66,9 +69,10 @@ export const ChevronDownLogo = (props: React.SVGProps<SVGAElement>) => {
   );
 };
 
-export const ChevronUpLogo = (props: React.SVGProps<SVGAElement>) => {
+export const ChevronUpLogo = (props: React.SVGProps<SVGSVGElement>) => {
   return (
     <svg
+      {...props}
       xmlns="http://www.w3.org/2000/svg"
       width="24"
       height="24"
@@ -86,9 +90,10 @@ export const ChevronUpLogo = (props: React.SVGProps<SVGAElement>) => {
   );
 };
 
-export const HandClickLogo = (props: React.SVGProps<SVGAElement>) => {
+export const HandClickLogo = (props: React.SVGProps<SVGSVGElement>) => {
   return (
     <svg
+      {...props}
       xmlns="http://www.w3.org/2000/svg"
       width="24"
       height="24"
@@ -113,9 +118,10 @@ export const HandClickLogo = (props: React.SVGProps<SVGAElement>) => {
   );
 };
 
-export const GithubLogo = (props: React.SVGProps<SVGAElement>) => {
+export const GithubLogo = (props: React.SVGProps<SVGSVGElement>) => {
   return (
     <svg
+      {...props}
       xmlns="http://www.w3.org/2000/svg"
       width={24}
       height={24}
