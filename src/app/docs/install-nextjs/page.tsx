@@ -24,7 +24,7 @@ export default function InstallNextjsPage() {
 
       <section className="space-y-4">
         <h2 className="text-xl font-semibold text-white">
-          On installation, you'll see the following prompts
+          On installation, you&apos;ll see the following prompts
         </h2>
         <CodeBlock
           code={`What is your project named? my-app
