@@ -1,6 +1,6 @@
 "use client";
 
-import { GlassPremiumButton } from "@/components/ui/glass-premium-button";
+import { GlassPremiumButton } from "@/registry/buttons/glass-premium-button";
 
 export function GlassPremiumButtonDemo() {
   return (
