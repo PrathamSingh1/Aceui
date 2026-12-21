@@ -1,5 +1,4 @@
-import React from "react";
-
-export default function page() {
-  return <div>page</div>;
+import { redirect } from "next/navigation";
+export default function Components() {
+  redirect("/components/category/buttons");
 }
