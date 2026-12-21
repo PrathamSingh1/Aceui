@@ -13,9 +13,9 @@ export default async function Gallery({
   const group = COMPONENT_CATEGORIES.find((g) => g.slug === category);
   if (!group) notFound();
   return (
-    <section>
+    <section className="@container">
       <h1 className="sr-only">{group.name}</h1>
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))] gap-3">
+      <div className="grid auto-rows-fr grid-cols-1 gap-3 @min-[35rem]:grid-cols-2 @min-[53rem]:grid-cols-3 @min-[71rem]:grid-cols-4">
         {group.items.map((item) => (
           <GalleryCard key={item.slug} item={item} />
         ))}

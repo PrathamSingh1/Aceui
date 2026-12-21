@@ -71,11 +71,11 @@ export function GalleryCard({ item }: { item: ComponentItem }) {
   const href = "/components/" + item.slug;
   const router = useRouter();
   return (
-    <article className="@container relative rounded-xl bg-neutral-200 p-1.5 dark:bg-[#171717]">
-      <div className="relative flex min-h-80 flex-col rounded-lg border border-neutral-200 bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-950">
+    <article className="@container relative grid rounded-xl bg-neutral-200 p-1.5 dark:bg-[#171717]">
+      <div className="relative flex min-h-[max(18rem,100cqw)] flex-col rounded-lg border border-neutral-200 bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-950">
         <Install slug={item.slug} />
         <div
-          className="flex h-64 cursor-pointer items-center justify-center [&>div]:!h-auto"
+          className="flex flex-1 cursor-pointer items-center justify-center pt-12 [&>div]:!h-auto"
           onClick={(e) => {
             if (!(e.target as Element).closest("select,option,input,a"))
               router.push(href);
@@ -85,17 +85,17 @@ export function GalleryCard({ item }: { item: ComponentItem }) {
         </div>
         <Link
           href={href}
-          className="flex flex-1 items-end justify-between gap-3 px-4 pb-4 hover:underline"
+          className="flex items-end justify-between gap-2 px-2.5 pb-2 hover:underline"
         >
           <div>
-            <h2 className="text-sm font-semibold">{item.name}</h2>
-            <p className="mt-1 text-xs leading-5 text-neutral-600 dark:text-neutral-400">
+            <h2 className="text-xs font-semibold">{item.name}</h2>
+            <p className="mt-0.5 text-[10px] leading-[14px] text-neutral-600 dark:text-neutral-400">
               {item.description}
             </p>
           </div>
           <ArrowUpRight
             size={28}
-            className="shrink-0 rounded-lg bg-neutral-200 p-1.5 dark:bg-neutral-800"
+            className="shrink-0 self-end rounded-lg bg-neutral-200 p-1.5 dark:bg-neutral-800"
           />
         </Link>
       </div>
