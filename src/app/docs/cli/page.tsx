@@ -21,7 +21,7 @@ export default function CliPage() {
       <section className="space-y-4">
         <h2 className="text-xl font-semibold text-white">Add a component</h2>
         <p className="text-neutral-400">
-          Use the registry URL from any component's page.
+          Use the registry URL from any component&apos;s page.
         </p>
         <CodeBlock
           code={`npx shadcn@latest add "https://aceui.prathamm.in/r/ace-button.json"`}
