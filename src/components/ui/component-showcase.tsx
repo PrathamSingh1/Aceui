@@ -1,3 +1,8 @@
+import {
+  COMPONENT_BY_SLUG,
+  COMPONENT_CATEGORIES,
+} from "@/lib/components-catalog";
+import Link from "next/link";
 import fs from "fs";
 import path from "path";
 import { ComponentDocsSections } from "@/components/docs/component-docs-sections";
@@ -5,17 +10,16 @@ import { ComponentPreviewPanel } from "@/components/docs/component-preview-panel
 import { getShadcnAddCommand } from "@/lib/registry";
 
 function readComponentSource(componentName: string): string {
-  try {
-    const p = path.join(
+  const item = COMPONENT_BY_SLUG.get(componentName);
+  if (!item) throw new Error("Unknown component: " + componentName);
+  return fs.readFileSync(
+    path.join(
       process.cwd(),
-      "src",
-      "components",
-      "ui",
-      `${componentName}.tsx`,
-    );
-    if (fs.existsSync(p)) return fs.readFileSync(p, "utf8");
-  } catch {}
-  return `// Source not found for ${componentName}`;
+      "src/registry",
+      item.path.slice("src/registry/".length),
+    ),
+    "utf8",
+  );
 }
 
 export function ComponentShowcase({
@@ -38,7 +42,19 @@ export function ComponentShowcase({
     <div className="w-full space-y-4">
       <div id="overview" className="scroll-mt-24">
         <p className="mb-2 text-sm">
-          <span className="dark:text-neutral-400">Components / </span>
+          <span className="dark:text-neutral-400">
+            <Link
+              href={
+                "/components/category/" +
+                COMPONENT_CATEGORIES.find((c) =>
+                  c.items.some((i) => i.slug === slug),
+                )?.slug
+              }
+            >
+              Components
+            </Link>{" "}
+            /{" "}
+          </span>
           {title}
         </p>
         <h1 className="text-4xl font-bold text-neutral-900 dark:text-neutral-200 dark:text-shadow-md">
@@ -52,12 +68,18 @@ export function ComponentShowcase({
       <ComponentPreviewPanel
         installCommand={installCommand}
         sourceCode={sourceCode}
-        componentName={componentName}
-        slug={slug}
       >
         {children}
       </ComponentPreviewPanel>
 
+      {slug === "book-a-demo-button" && (
+        <Link
+          className="inline-block text-sm underline"
+          href="/tutorials/book-a-demo-button"
+        >
+          Tutorial · Animate a dotted chevron →
+        </Link>
+      )}
       <ComponentDocsSections
         componentName={componentName}
         slug={slug}
