@@ -9,6 +9,9 @@ const LOADING = () => (
 );
 
 const DEMO_COMPONENTS: Record<string, React.ComponentType> = {
+  "book-a-demo-button": dynamic(() => import("./book-a-demo-button-demo"), {
+    loading: LOADING,
+  }),
   "glass-premium-button": dynamic(
     () =>
       import("@/components/docs/glass-premium-button-demo").then((m) => ({
