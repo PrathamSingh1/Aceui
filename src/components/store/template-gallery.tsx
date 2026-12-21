@@ -85,20 +85,30 @@ export function TemplateGallery({
 export function BuyNow({ details }: { details: TemplateDetails }) {
   const ref = useRef<HTMLDialogElement>(null);
   const style =
-    "inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-blue-500 to-blue-600 px-4 py-3 font-semibold text-white shadow-[inset_0_1px_2px_#ffffff55] cursor-pointer";
+    "inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[9px] border border-[#2875f7] bg-linear-to-b from-[#52aaff] to-[#297aff] px-3 sm:px-4 font-semibold tracking-tight text-white shadow-[inset_0_1px_1px_#ffffff80,0_2px_4px_#0002] hover:brightness-105 active:brightness-95";
+  const label = (
+    <>
+      Buy now
+      {details.price && (
+        <span className="flex items-center gap-1.5 border-l border-white/30 pl-2 leading-4 tabular-nums">
+          {details.price}
+          {details.originalPrice && (
+            <s className="text-white/60">{details.originalPrice}</s>
+          )}
+        </span>
+      )}
+    </>
+  );
   if (details.checkoutUrl)
     return (
       <a className={style} href={details.checkoutUrl}>
-        Buy Now {details.price}{" "}
-        {details.originalPrice && (
-          <s className="opacity-70">{details.originalPrice}</s>
-        )}
+        {label}
       </a>
     );
   return (
     <>
       <button className={style} onClick={() => ref.current?.showModal()}>
-        Buy Now
+        {label}
       </button>
       <dialog
         ref={ref}

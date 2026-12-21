@@ -24,6 +24,9 @@ export const products: Product[] = [
     slug: "orbit",
     details: {
       category: "Landing",
+      // Example pricing for the preview-only Orbit listing.
+      price: "$89",
+      originalPrice: "$129",
       updated: "Dec 2026",
       images: [
         {

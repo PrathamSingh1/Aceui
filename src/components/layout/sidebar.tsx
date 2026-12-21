@@ -71,8 +71,11 @@ export function Sidebar() {
             <Link
               href={href}
               className={cn(
-                "flex h-8 items-center gap-2 rounded-lg pr-9 pl-4 font-semibold hover:bg-neutral-200 dark:hover:bg-neutral-800",
-                active && "bg-neutral-200 dark:bg-neutral-800",
+                "flex items-center gap-2 font-semibold",
+                items.length
+                  ? "absolute top-1.5 left-4 z-10 w-fit leading-5"
+                  : "h-8 rounded-lg pl-4 hover:bg-neutral-200 dark:hover:bg-neutral-800",
+                !items.length && active && "bg-neutral-200 dark:bg-neutral-800",
               )}
             >
               <Icon size={16} />
@@ -88,7 +91,10 @@ export function Sidebar() {
               >
                 <summary
                   aria-label={"Toggle " + label}
-                  className="absolute top-0 right-1 grid size-8 cursor-pointer list-none place-items-center"
+                  className={cn(
+                    "flex h-8 w-full cursor-pointer list-none items-center justify-end rounded-lg pr-3 hover:bg-neutral-200 dark:hover:bg-neutral-800",
+                    active && "bg-neutral-200 dark:bg-neutral-800",
+                  )}
                 >
                   <ChevronDown size={14} className="group-open:rotate-180" />
                 </summary>

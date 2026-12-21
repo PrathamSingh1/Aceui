@@ -1,4 +1,4 @@
-import { ArrowUpRight, ExternalLink, Check } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import Image from "next/image";
 import { TemplateGallery, BuyNow } from "./template-gallery";
 import type { Product, TemplateDetails } from "@/lib/products";
@@ -39,16 +39,15 @@ export function TemplateDetail({
                 </div>
               ))}
             </dl>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
               <BuyNow details={details} />
               <a
                 href={"/template-preview/" + product.slug}
                 target="_blank"
                 rel="noopener"
-                className="inline-flex items-center gap-2 rounded-xl border border-neutral-200 bg-neutral-100 px-4 py-3 font-semibold dark:border-neutral-700 dark:bg-neutral-900"
+                className="inline-flex h-10 shrink-0 items-center justify-center rounded-[9px] border border-black/50 bg-linear-to-b from-[#2b2b2b] to-[#222] px-3 font-semibold tracking-tight text-white shadow-[inset_0_1px_1px_#ffffff1a,0_2px_4px_#0002] hover:brightness-110 active:brightness-95 sm:px-4"
               >
-                <ExternalLink size={16} />
-                Live Preview
+                Live preview
               </a>
             </div>
           </div>
