@@ -1,5 +1,5 @@
 import React from "react";
-import ShadowButton from "../ui/shadow-button";
+import ShadowButton from "@/registry/buttons/shadow-button";
 
 export function ShadowButtonDemo() {
   return (
