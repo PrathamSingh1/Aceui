@@ -1,5 +1,5 @@
 import React from "react";
-import BlueTonnedButton from "../ui/blue-tonned-button";
+import BlueTonnedButton from "@/registry/buttons/blue-tonned-button";
 
 export function BlueTonnedButtonDemo() {
   return (
