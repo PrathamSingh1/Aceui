@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import "@fontsource/commit-mono/latin-400.css";
+import "@fontsource/commit-mono/latin-700.css";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { DevToolbar } from "@/components/dev-toolbar";

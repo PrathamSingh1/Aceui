@@ -1,7 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { ArrowUpRight, Copy, Code2 } from "lucide-react";
 import type { ComponentItem } from "@/lib/components-catalog";
 import { getShadcnAddCommand, type PackageManager } from "@/lib/registry";
@@ -69,27 +68,20 @@ function Install({ slug }: { slug: string }) {
 }
 export function GalleryCard({ item }: { item: ComponentItem }) {
   const href = "/components/" + item.slug;
-  const router = useRouter();
   return (
     <article className="@container relative grid rounded-xl bg-neutral-200 p-1.5 dark:bg-[#171717]">
       <div className="relative flex min-h-[max(18rem,100cqw)] flex-col rounded-lg border border-neutral-200 bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-950">
         <Install slug={item.slug} />
-        <div
-          className="flex flex-1 cursor-pointer items-center justify-center pt-12 [&>div]:!h-auto"
-          onClick={(e) => {
-            if (!(e.target as Element).closest("select,option,input,a"))
-              router.push(href);
-          }}
-        >
+        <div className="flex flex-1 items-center justify-center pt-12 [&>div]:!h-auto">
           <DemoRenderer slug={item.slug} />
         </div>
         <Link
           href={href}
-          className="flex items-end justify-between gap-2 px-2.5 pb-2 hover:underline"
+          className="group/details flex items-end justify-between gap-2 rounded-b-lg px-2.5 pb-2"
         >
           <div>
-            <h2 className="text-xs font-semibold">{item.name}</h2>
-            <p className="mt-0.5 text-[10px] leading-[14px] text-neutral-600 dark:text-neutral-400">
+            <h2 className="text-xs font-semibold text-neutral-700 transition-colors group-hover/details:text-black dark:text-neutral-300 dark:group-hover/details:text-white">{item.name}</h2>
+            <p className="mt-0.5 text-[10px] leading-[14px] text-neutral-600 transition-colors group-hover/details:text-neutral-950 dark:text-neutral-400 dark:group-hover/details:text-neutral-100">
               {item.description}
             </p>
           </div>

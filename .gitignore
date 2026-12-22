@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Generated playground runtime
+/public/ace-preview.js
+/public/ace-preview.js.LEGAL.txt

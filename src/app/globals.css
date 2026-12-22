@@ -23,6 +23,7 @@ section[id] {
 
 
 @theme {
+  --font-mono: "Commit Mono", ui-monospace, monospace;
   --color-dark: var(--color-neutral-950);
   --color-light: var(--color-neutral-50);
 }
