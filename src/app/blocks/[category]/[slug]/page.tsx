@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { collections, getCollection } from "@/lib/blocks";
-import { Thumbnail } from "@/components/blocks/collection";
+import { Thumbnail } from "@/components/blocks/thumbnail";
 import { Viewer } from "@/components/blocks/viewer";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, X, LockKeyhole } from "lucide-react";
@@ -26,8 +26,8 @@ export default async function Block({
   const more = group.items.filter((x) => x.slug !== slug);
   return (
     <main className="grid min-w-0 lg:h-[calc(100dvh-65px)] lg:grid-cols-[288px_minmax(0,1fr)]">
-      <aside className="border-neutral-200 lg:flex lg:min-h-0 lg:flex-col lg:border-r dark:border-neutral-800">
-        <div className="flex h-14 shrink-0 items-center gap-4 border-b border-neutral-200 px-5 dark:border-neutral-800">
+      <aside className="border-border lg:flex lg:min-h-0 lg:flex-col lg:border-r">
+        <div className="flex h-14 shrink-0 items-center gap-4 border-b border-border px-5">
           <Link href={base} aria-label="Close block">
             <X size={18} />
           </Link>
@@ -50,20 +50,20 @@ export default async function Block({
           )}
         </div>
         <div className="space-y-3 p-5 text-sm lg:overflow-auto">
-          <p className="text-neutral-500">
+          <p className="text-muted-foreground">
             <Link href="/blocks">Blocks</Link> /{" "}
             <Link href={base}>{group.title}</Link>
           </p>
           <h1 className="text-xl font-semibold tracking-tight">{item.title}</h1>
-          <p className="leading-6 text-neutral-600 dark:text-neutral-400">
+          <p className="leading-6 text-muted-foreground">
             {item.description}
           </p>
-          <div className="my-6 hidden rounded-xl bg-neutral-100 p-4 lg:block dark:bg-neutral-900">
+          <div className="my-6 hidden rounded-xl bg-surface p-4 lg:block">
             <h2 className="flex items-center gap-2 font-medium">
               <LockKeyhole size={15} />
               Preview access
             </h2>
-            <p className="mt-2 text-neutral-500 dark:text-neutral-400">
+            <p className="mt-2 text-muted-foreground">
               Explore the live block. Source and prompts are reserved for paid
               access.
             </p>
@@ -78,7 +78,9 @@ export default async function Block({
                     href={base + "/" + other.slug}
                     className="min-w-0"
                   >
-                    <Thumbnail item={other} />
+                    <div className="overflow-hidden rounded-xl">
+                      <Thumbnail item={other} />
+                    </div>
                     <p className="mt-1 truncate text-xs">{other.title}</p>
                   </Link>
                 ))}

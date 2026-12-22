@@ -44,6 +44,46 @@ export const collections = [
     ],
   },
   {
+    slug: "features",
+    title: "Features",
+    description:
+      "Explore product capabilities with interactive feature cards and guided walkthroughs.",
+    items: [
+      {
+        slug: "feature-grid",
+        title: "Analytics Feature Grid",
+        description:
+          "Select a metric to explore traffic, signups and revenue trends.",
+      },
+      {
+        slug: "feature-tour",
+        title: "Workflow Feature Tour",
+        description:
+          "Step through a publishing workflow with a live progress preview.",
+      },
+    ],
+  },
+  {
+    slug: "pricing",
+    title: "Pricing",
+    description:
+      "Compare subscription plans and estimate costs for a growing team.",
+    items: [
+      {
+        slug: "pricing-plans",
+        title: "Subscription Plans",
+        description:
+          "Compare three plans and switch between monthly and annual billing.",
+      },
+      {
+        slug: "team-pricing",
+        title: "Team Pricing Calculator",
+        description:
+          "Adjust the number of seats to see the monthly cost for your team.",
+      },
+    ],
+  },
+  {
     slug: "dashboards",
     title: "Dashboards",
     description: "Interactive views for organizing work and tracking progress.",

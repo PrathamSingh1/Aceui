@@ -1,3 +1,4 @@
+import { SectionPreview, isSection } from "@/components/blocks/section-preview";
 import { Hero } from "@/components/blocks/hero";
 import { getCollection } from "@/lib/blocks";
 import { notFound } from "next/navigation";
@@ -13,6 +14,12 @@ export default async function Preview({
   params: Promise<{ kind: string; slug: string }>;
 }) {
   const { kind, slug } = await params;
+  if (kind === "blocks" && isSection(slug))
+    return (
+      <main className="fixed inset-0 z-[70] overflow-auto">
+        <SectionPreview slug={slug} />
+      </main>
+    );
   if (
     kind === "blocks" &&
     getCollection("hero-sections")?.items.some((item) => item.slug === slug)
