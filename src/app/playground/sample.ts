@@ -1,3 +1,4 @@
+export type Starter = { js: string; css: string; component?: string };
 export const sample = {
   js: `import { motion } from "motion/react";
 import { useState } from "react";
@@ -6,7 +7,7 @@ export default function App() {
   const [saved, setSaved] = useState(false);
 
   return (
-    <main className="grid min-h-dvh place-items-center bg-white">
+    <main className="grid min-h-dvh place-items-center">
       <motion.button
         className="save h-12 w-33 rounded-[14px] bg-neutral-900 text-white font-semibold cursor-pointer"
         aria-pressed={saved}

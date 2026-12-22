@@ -1,17 +1,24 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { sample } from "./sample";
+import type { Starter } from "./sample";
 
-export function Preview({ files }: { files: typeof sample }) {
+export function Preview({
+  files,
+  title = "Component preview",
+}: {
+  files: Starter;
+  title?: string;
+}) {
   const frame = useRef<HTMLIFrameElement>(null);
   const [app, setApp] = useState(files);
   useEffect(() => {
     const timer = setTimeout(() => {
-      if (files.js !== app.js) setApp(files);
+      if (files.js !== app.js || files.component !== app.component)
+        setApp(files);
       else frame.current?.contentWindow?.postMessage({ css: files.css }, "*");
     }, 300);
     return () => clearTimeout(timer);
-  }, [files, app.js]);
+  }, [files, app.js, app.component]);
   // User code stays in an inert JSON element until the isolated runtime compiles it.
   const html = useMemo(
     () => `<!doctype html><html><head>
@@ -26,7 +33,7 @@ export function Preview({ files }: { files: typeof sample }) {
   return (
     <iframe
       ref={frame}
-      title="Component preview"
+      title={title}
       sandbox="allow-scripts"
       referrerPolicy="no-referrer"
       className="block h-full w-full border-0 bg-white"

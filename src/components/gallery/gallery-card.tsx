@@ -80,7 +80,9 @@ export function GalleryCard({ item }: { item: ComponentItem }) {
           className="group/details flex items-end justify-between gap-2 rounded-b-lg px-2.5 pb-2"
         >
           <div>
-            <h2 className="text-xs font-semibold text-neutral-700 transition-colors group-hover/details:text-black dark:text-neutral-300 dark:group-hover/details:text-white">{item.name}</h2>
+            <h2 className="text-xs font-semibold text-neutral-700 transition-colors group-hover/details:text-black dark:text-neutral-300 dark:group-hover/details:text-white">
+              {item.name}
+            </h2>
             <p className="mt-0.5 text-[10px] leading-[14px] text-neutral-600 transition-colors group-hover/details:text-neutral-950 dark:text-neutral-400 dark:group-hover/details:text-neutral-100">
               {item.description}
             </p>

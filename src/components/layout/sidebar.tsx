@@ -65,7 +65,9 @@ export function Sidebar() {
     <nav aria-label="Library" className="my-4 space-y-2 text-sm">
       {groups.map(({ label, href, icon: Icon, items }) => {
         const active =
-          pathname === href || items.some((i) => i.href === pathname);
+          pathname === href ||
+          (href === "/playground" && pathname.startsWith("/playground/")) ||
+          items.some((i) => i.href === pathname);
         return (
           <div key={href} className="relative">
             <Link

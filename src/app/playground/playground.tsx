@@ -12,15 +12,16 @@ import {
   History,
   Shapes,
 } from "lucide-react";
-import { sample } from "./sample";
+import type { Starter } from "./sample";
 import { Preview } from "./preview";
 const tools =
   "flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-neutral-400 hover:bg-white/10 hover:text-white aria-pressed:bg-white/10 aria-pressed:text-white";
-export function Playground() {
+export function Playground({ starter }: { starter: Starter }) {
   const { sandpack } = useSandpack();
   const js = sandpack.files["/App.js"].code;
   const css = sandpack.files["/styles.css"].code;
-  const files = useMemo(() => ({ js, css }), [js, css]);
+  const component = sandpack.files["/Component.tsx"]?.code;
+  const files = useMemo(() => ({ js, css, component }), [js, css, component]);
   const [restart, setRestart] = useState(0);
   const [numbers, setNumbers] = useState(false);
   const [full, setFull] = useState(false);
@@ -82,7 +83,9 @@ export function Playground() {
             aria-label="Reset files"
             title="Reset files"
             onClick={() =>
-              files.js === sample.js && files.css === sample.css
+              js === starter.js &&
+              css === starter.css &&
+              component === starter.component
                 ? reset()
                 : dialog.current?.showModal()
             }
@@ -123,7 +126,7 @@ export function Playground() {
               { "--split": "calc(" + split + "% - 4px)" } as React.CSSProperties
             }
           >
-            <div className="relative min-h-0 min-w-0 overflow-hidden">
+            <div className="relative min-h-0 min-w-0 overflow-hidden [&_.sp-tabs-scrollable-container]:mr-11!">
               <SandpackCodeEditor
                 style={{ height: "100%" }}
                 showTabs
@@ -190,7 +193,7 @@ export function Playground() {
         ref={dialog}
         className="m-auto w-[min(90vw,380px)] rounded-2xl bg-neutral-900 p-6 text-white backdrop:bg-black/60"
       >
-        <h2 className="font-semibold">Reset both files?</h2>
+        <h2 className="font-semibold">Reset all files?</h2>
         <p className="my-3 text-sm text-neutral-400">
           Your edits will be replaced by the original example.
         </p>

@@ -1,12 +1,17 @@
 "use client";
 import { SandpackProvider } from "@codesandbox/sandpack-react";
 import { Playground } from "./playground";
-import { sample } from "./sample";
-
-const files = { "/App.js": sample.js, "/styles.css": sample.css };
+import type { Starter } from "./sample";
 
 // Use Sandpack's files and editor, keeping execution in the local sandbox.
-export default function Editor() {
+export default function Editor({ starter }: { starter: Starter }) {
+  const files = {
+    "/App.js": starter.js,
+    ...(starter.component !== undefined
+      ? { "/Component.tsx": starter.component }
+      : {}),
+    "/styles.css": starter.css,
+  };
   return (
     <SandpackProvider
       template="react"
@@ -45,7 +50,7 @@ export default function Editor() {
         },
       }}
     >
-      <Playground />
+      <Playground starter={starter} />
     </SandpackProvider>
   );
 }
