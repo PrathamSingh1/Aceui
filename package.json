@@ -17,6 +17,8 @@
     "predev": "npm run preview:build"
   },
   "dependencies": {
+    "@base-ui/react": "^1.10.0",
+    "@carbon/icons-react": "^11.94.0",
     "@codesandbox/sandpack-react": "^2.20.0",
     "@fontsource/commit-mono": "^5.3.1",
     "@tabler/icons-react": "^3.44.0",
