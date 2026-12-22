@@ -13,23 +13,22 @@ const componentSections = [
 ];
 
 const guides: Record<string, string[]> = {
-  "/docs/install-nextjs": [
+  "/docs/quickstart": [
     "Overview",
-    "Create a new project",
-    "Installation prompts",
-    "Start the app",
+    "Steps",
+    "Create a project",
+    "Set up Tailwind CSS",
+    "Set up shadcn",
+    "Add utilities",
+    "Install the button",
+    "Run the app",
   ],
   "/docs/cli": [
     "Overview",
-    "Initialization",
+    "Steps",
+    "Initialize shadcn",
     "Add a component",
-    "Namespaced shortcut",
-  ],
-  "/docs/theming": [
-    "Overview",
-    "Change the site palette",
-    "Override one component",
-    "Write a portable component",
+    "Configure a shortcut",
   ],
 };
 function anchor(label: string) {
@@ -40,7 +39,16 @@ export function TableOfContents({ componentPage = false }) {
   const pathname = usePathname();
   const sections = componentPage ? componentSections : guides[pathname];
   const dot = useRef<HTMLSpanElement>(null);
+  const scrollTimer = useRef<number | null>(null);
   const [current, setCurrent] = useState("overview");
+
+  // Keep the clicked heading selected while smooth scrolling passes other sections.
+  function waitForScrollIdle() {
+    if (scrollTimer.current !== null) window.clearTimeout(scrollTimer.current);
+    scrollTimer.current = window.setTimeout(() => {
+      scrollTimer.current = null;
+    }, 150);
+  }
 
   useLayoutEffect(() => {
     const marker = dot.current;
@@ -96,6 +104,10 @@ export function TableOfContents({ componentPage = false }) {
     const wide = window.matchMedia("(min-width: 80rem)");
     const update = () => {
       if (!wide.matches) return;
+      if (scrollTimer.current !== null) {
+        waitForScrollIdle();
+        return;
+      }
       const targets = sections.map(
         (label) =>
           document.getElementById(anchor(label)) ??
@@ -121,11 +133,21 @@ export function TableOfContents({ componentPage = false }) {
         index = hashIndex;
       setCurrent(anchor(sections[index]));
     };
+    const resumeTracking = () => {
+      if (scrollTimer.current !== null)
+        window.clearTimeout(scrollTimer.current);
+      scrollTimer.current = null;
+    };
     update();
+    window.addEventListener("wheel", resumeTracking, { passive: true });
+    window.addEventListener("touchmove", resumeTracking, { passive: true });
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     window.addEventListener("hashchange", update);
     return () => {
+      resumeTracking();
+      window.removeEventListener("wheel", resumeTracking);
+      window.removeEventListener("touchmove", resumeTracking);
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
       window.removeEventListener("hashchange", update);
@@ -159,6 +181,15 @@ export function TableOfContents({ componentPage = false }) {
                     href={"#" + id}
                     aria-current={current === id ? "location" : undefined}
                     onClick={(event) => {
+                      if (
+                        event.metaKey ||
+                        event.ctrlKey ||
+                        event.shiftKey ||
+                        event.altKey
+                      )
+                        return;
+                      setCurrent(id);
+                      waitForScrollIdle();
                       if (
                         id === "preview" &&
                         !document.getElementById("preview")

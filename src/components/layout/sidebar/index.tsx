@@ -17,11 +17,8 @@ import {
 import { SidebarGroup, type Entry } from "./sidebar-group";
 
 const docsNav = [
-  { label: "Install Next.js", href: "/docs/install-nextjs" },
-  { label: "Install Tailwind CSS", href: "/docs/install-tailwind" },
-  { label: "Add utilities", href: "/docs/add-utilities" },
+  { label: "QuickStart", href: "/docs/quickstart" },
   { label: "CLI", href: "/docs/cli" },
-  { label: "Theming", href: "/docs/theming" },
 ];
 
 export function Sidebar() {

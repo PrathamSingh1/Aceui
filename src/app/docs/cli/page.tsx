@@ -1,69 +1,68 @@
-import { CodeBlock } from "@/components/ui/code-block";
+import { REGISTRY_BASE_URL, getRegistryItemUrl } from "@/lib/registry";
+import { Guide, Step, Snippet } from "../guide";
+import { Commands } from "../guide-controls";
 
+export const metadata = { title: "CLI | Ace UI" };
 export default function CliPage() {
   return (
-    <div className="space-y-10">
-      <div>
-        <h1
-          id="overview"
-          className="text-foreground scroll-mt-24 text-3xl font-bold"
-        >
-          CLI
-        </h1>
-        <p className="text-muted-foreground mt-2">
-          Install AceUI components with the shadcn CLI and registry.
+    <Guide
+      title="CLI"
+      description="Install Ace UI components with the shadcn CLI."
+      intro={
+        <>
+          <p>
+            Each component has a registry URL. Pass it to{" "}
+            <code>shadcn add</code> to download the source and install its
+            dependencies. You can also register <code>@aceui</code> once and use
+            short names in that project.
+          </p>
+          <Snippet
+            code={
+              'import { BookADemoButton } from "@/components/ui/book-a-demo-button";\n\nexport function CallToAction() {\n  return <BookADemoButton accent="violet" />;\n}'
+            }
+          />
+        </>
+      }
+    >
+      <Step title="Initialize shadcn">
+        <p>
+          Run this once in the root of your Tailwind project. If you already
+          have a configured <code>components.json</code>, continue to the next
+          step.
         </p>
-      </div>
-
-      <section className="space-y-4">
-        <h2
-          id="initialization"
-          className="text-foreground scroll-mt-24 text-xl font-semibold"
-        >
-          Initialization
-        </h2>
-        <p className="text-muted-foreground">
-          Run this once in your project before adding components.
+        <Commands command="shadcn@latest init" />
+      </Step>
+      <Step title="Add a component">
+        <p>
+          Use the full registry URL for a one-time install. You can find the
+          command for each button under <strong>Code</strong> in the button
+          gallery.
         </p>
-        <CodeBlock code="npx shadcn@latest init" />
-      </section>
-
-      <section className="space-y-4">
-        <h2
-          id="add-a-component"
-          className="text-foreground scroll-mt-24 text-xl font-semibold"
-        >
-          Add a component
-        </h2>
-        <p className="text-muted-foreground">
-          Use the registry URL from any component&apos;s page.
-        </p>
-        <CodeBlock
-          code={`npx shadcn@latest add "https://aceui.prathamm.in/r/book-a-demo-button.json"`}
+        <Commands
+          command={
+            "shadcn@latest add " + getRegistryItemUrl("book-a-demo-button")
+          }
         />
-      </section>
-
-      <section className="space-y-4">
-        <h2
-          id="namespaced-shortcut"
-          className="text-foreground scroll-mt-24 text-xl font-semibold"
-        >
-          Namespaced shortcut
-        </h2>
-        <p className="text-muted-foreground">
-          Add this to your{" "}
-          <code className="text-foreground">components.json</code> for shorter
-          install commands:
+      </Step>
+      <Step title="Configure a shortcut">
+        <p>
+          For repeated installs, merge this entry into the{" "}
+          <code>registries</code> object in <code>components.json</code>. Keep
+          your existing aliases and other registries.
         </p>
-        <CodeBlock
-          code={`{
-  "registries": {
-    "@aceui": "https://aceui.prathamm.in/r/{name}.json"
-  }
-}`}
+        <Snippet
+          lang="json"
+          code={JSON.stringify(
+            { registries: { "@aceui": REGISTRY_BASE_URL + "/{name}.json" } },
+            null,
+            2,
+          )}
         />
-        <CodeBlock code="npx shadcn@latest add @aceui/book-a-demo-button" />
-      </section>
-    </div>
+        <p>
+          This shorter command installs the same button. Choose either method.
+        </p>
+        <Commands command="shadcn@latest add @aceui/book-a-demo-button" />
+      </Step>
+    </Guide>
   );
 }

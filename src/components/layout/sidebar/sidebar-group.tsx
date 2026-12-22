@@ -75,7 +75,7 @@ export function SidebarGroup({
                       aria-current={item.href === pathname ? "page" : undefined}
                       href={item.href}
                       title={item.label}
-                      className="text-muted-foreground hover:bg-sidebar-accent aria-[current=page]:bg-sidebar-accent aria-[current=page]:text-sidebar-accent-foreground flex min-h-7 items-center justify-between gap-2 rounded-lg px-2 py-1 aria-[current=page]:font-medium md:pr-4 md:pl-10"
+                      className="text-muted-foreground hover:bg-sidebar-accent aria-[current=page]:bg-sidebar-accent aria-[current=page]:text-sidebar-accent-foreground mr-2 ml-8 flex min-h-7 items-center justify-between gap-2 rounded-lg px-2 py-1 aria-[current=page]:font-medium"
                     >
                       <span className="truncate">{item.label}</span>
                       {item.fresh && (

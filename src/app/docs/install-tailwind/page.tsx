@@ -1,7 +1,5 @@
-import React from "react";
+import { redirect } from "next/navigation";
 
-const page = () => {
-  return <div>page</div>;
-};
-
-export default page;
+export default function InstallTailwind() {
+  redirect("/docs/quickstart#set-up-tailwind-css");
+}

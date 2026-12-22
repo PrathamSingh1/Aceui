@@ -9,7 +9,7 @@ export default function DocsLayout({
   return (
     <LibraryShell>
       <div className="grid items-start xl:grid-cols-[minmax(0,1fr)_200px] xl:gap-8">
-        <div className="min-w-0 pr-2 md:pr-4 md:pl-8 lg:pl-12 xl:pl-20 [&>div]:max-w-6xl">
+        <div className="mx-auto w-full max-w-2xl min-w-0 py-6 md:px-4 md:py-14">
           {children}
         </div>
         <TableOfContents />
