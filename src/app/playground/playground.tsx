@@ -13,7 +13,7 @@ import {
 import type { Starter } from "./sample";
 import { Preview } from "./preview";
 const tools =
-  "flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-neutral-400 hover:bg-white/10 hover:text-white aria-pressed:bg-white/10 aria-pressed:text-white";
+  "flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted-foreground hover:bg-code-highlight hover:text-foreground aria-pressed:bg-code-highlight aria-pressed:text-foreground";
 export function Playground({ starter }: { starter: Starter }) {
   const { sandpack } = useSandpack();
   const js = sandpack.files["/App.js"].code;
@@ -62,17 +62,17 @@ export function Playground({ starter }: { starter: Starter }) {
   }
   return (
     <section
-      className={full ? "fixed inset-0 z-[90] bg-neutral-950 p-2" : "w-full"}
+      className={full ? "fixed inset-0 z-[90] bg-code p-2" : "w-full"}
     >
       <div
         className={
-          "flex flex-col overflow-hidden rounded-2xl border border-[#303030] bg-[#0d0d0e] text-neutral-100 " +
+          "flex flex-col overflow-hidden rounded-2xl border border-border bg-code text-foreground " +
           (full
             ? "h-full"
             : "h-[620px] lg:h-[clamp(520px,calc(100dvh-210px),680px)]")
         }
       >
-        <header className="flex min-h-12 shrink-0 items-center gap-0.5 border-b border-[#282828] px-3 sm:px-5">
+        <header className="flex min-h-12 shrink-0 items-center gap-0.5 border-b border-border px-3 sm:px-5">
           <h1 className="mr-auto text-[13px] font-semibold tracking-tight sm:text-sm">
             Code Playground
           </h1>
@@ -153,7 +153,7 @@ export function Playground({ starter }: { starter: Starter }) {
               aria-valuemax={75}
               aria-valuenow={Math.round(split)}
               tabIndex={0}
-              className="hidden cursor-col-resize touch-none items-center justify-center bg-neutral-900 hover:bg-neutral-700 focus-visible:bg-neutral-700 @min-[44rem]:flex"
+              className="hidden cursor-col-resize touch-none items-center justify-center bg-surface hover:bg-code-highlight focus-visible:bg-code-highlight @min-[44rem]:flex"
               onDoubleClick={() => setSplit(50)}
               onKeyDown={(e) => {
                 if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
@@ -170,7 +170,7 @@ export function Playground({ starter }: { starter: Starter }) {
                 resize(((e.clientX - rect.left) * 100) / rect.width);
               }}
             >
-              <span className="h-8 w-0.5 rounded-full bg-neutral-600" />
+              <span className="h-8 w-0.5 rounded-full bg-ring" />
             </div>
             <div className="min-h-0 min-w-0">
               <Preview key={restart} files={files} />
@@ -180,16 +180,16 @@ export function Playground({ starter }: { starter: Starter }) {
       </div>
       <dialog
         ref={dialog}
-        className="m-auto w-[min(90vw,380px)] rounded-2xl bg-neutral-900 p-6 text-white backdrop:bg-black/60"
+        className="m-auto w-[min(90vw,380px)] rounded-2xl bg-surface p-6 text-foreground backdrop:bg-overlay/60"
       >
         <h2 className="font-semibold">Reset all files?</h2>
-        <p className="my-3 text-sm text-neutral-400">
+        <p className="my-3 text-sm text-muted-foreground">
           Your edits will be replaced by the original example.
         </p>
         <form method="dialog" className="flex justify-end gap-4 text-sm">
           <button className="cursor-pointer">Cancel</button>
           <button
-            className="cursor-pointer rounded-lg bg-white px-3 py-2 text-black"
+            className="cursor-pointer rounded-lg bg-primary px-3 py-2 text-primary-foreground"
             onClick={reset}
           >
             Reset files

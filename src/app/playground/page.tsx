@@ -8,12 +8,12 @@ export default function PlaygroundGallery() {
         <h1 className="text-3xl font-semibold tracking-tight">
           Component Playgrounds
         </h1>
-        <p className="text-sm text-neutral-600 dark:text-neutral-400">
+        <p className="text-sm text-muted-foreground">
           Choose a component to edit its React code, try Tailwind classes, or
           write CSS in the live preview.
         </p>
       </header>
-      <div className="grid auto-rows-fr grid-cols-1 gap-3 @min-[35rem]:grid-cols-2 @min-[53rem]:grid-cols-3 @min-[71rem]:grid-cols-4">
+      <div className="grid auto-rows-fr grid-cols-1 gap-5 @min-[36rem]:grid-cols-2 @min-[56rem]:grid-cols-3 @min-[84rem]:grid-cols-4">
         {playgrounds.map((entry) => (
           <PlaygroundCard key={entry.slug} entry={entry} />
         ))}

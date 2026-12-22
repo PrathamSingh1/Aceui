@@ -2,19 +2,20 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Copy, Ellipsis, ExternalLink, Maximize } from "lucide-react";
+import { Copy, ExternalLink } from "lucide-react";
 import { useRef, useState } from "react";
 import { DemoRenderer } from "@/components/docs/demo-renderer";
 import type { PlaygroundEntry } from "./catalog";
 import { Preview } from "./preview";
 
-const action =
-  "flex size-8 cursor-pointer items-center justify-center rounded-lg text-neutral-500 hover:bg-black/5 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-white/10 dark:hover:text-white";
+import { PreviewCard } from "@/components/gallery/preview-card";
+import { IconDots } from "@tabler/icons-react";
 
 export function PlaygroundCard({ entry }: { entry: PlaygroundEntry }) {
   const { slug, name, description, cover } = entry;
   const href = "/playground/" + slug;
   const menu = useRef<HTMLDetailsElement>(null);
+  const [open, setOpen] = useState(false);
   const [status, setStatus] = useState("");
 
   async function copyLink() {
@@ -27,43 +28,19 @@ export function PlaygroundCard({ entry }: { entry: PlaygroundEntry }) {
   }
 
   return (
-    <article className="min-w-0 rounded-[22px] bg-neutral-200 p-1 dark:bg-[#171717]">
-      <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-[18px] bg-neutral-50 dark:bg-neutral-950 [&>div]:h-full">
-        {cover ? (
-          <Link href={href} aria-label={"Open " + name}>
-            <Image
-              src={cover}
-              alt={name}
-              fill
-              sizes="(min-width: 1024px) 33vw, 100vw"
-              className="object-cover"
-            />
-          </Link>
-        ) : "starter" in entry ? (
-          <Preview files={entry.starter} title={name + " preview"} />
-        ) : (
-          <DemoRenderer slug={slug} />
-        )}
-      </div>
-      <footer className="flex h-12 items-center gap-1 pr-1.5 pl-3">
-        <h2 className="min-w-0 flex-1 text-sm font-semibold tracking-tight">
-          <Link href={href} className="block truncate py-2" title={name}>
-            {name}
-            <span className="sr-only"> — {description}</span>
-          </Link>
-        </h2>
-        <Link
-          href={href}
-          className={action}
-          aria-label={"Open " + name + " editor"}
-          title="Open editor"
-        >
-          <Maximize size={15} />
-        </Link>
+    <PreviewCard
+      interactive
+      title={name}
+      description={description}
+      href={href}
+      menu={
         <details
           ref={menu}
           className="relative"
-          onToggle={() => setStatus("")}
+          onToggle={(event) => {
+            setOpen(event.currentTarget.open);
+            setStatus("");
+          }}
           onBlur={(event) => {
             if (!event.currentTarget.contains(event.relatedTarget))
               event.currentTarget.open = false;
@@ -76,17 +53,18 @@ export function PlaygroundCard({ entry }: { entry: PlaygroundEntry }) {
           }}
         >
           <summary
-            className={action + " list-none [&::-webkit-details-marker]:hidden"}
+            data-state={open ? "open" : "closed"}
+            className="flex size-8 cursor-pointer items-center justify-center rounded-lg text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-accent data-[state=open]:text-foreground"
             aria-label={"More options for " + name}
           >
-            <Ellipsis size={18} />
+            <IconDots className="size-4" />
           </summary>
-          <div className="absolute right-0 bottom-full z-10 mb-1 grid w-48 gap-1 rounded-xl border border-neutral-200 bg-white p-1.5 text-xs shadow-lg dark:border-neutral-700 dark:bg-neutral-900">
+          <div className="absolute right-0 bottom-full z-10 mb-1 grid w-52 gap-0.5 rounded-xl border border-border bg-popover text-popover-foreground p-1.5 text-sm shadow-lg">
             <Link
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 rounded-lg p-2 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+              className="flex items-center gap-2.5 rounded-lg p-2.5 hover:bg-accent"
             >
               <ExternalLink size={14} />
               Open in new tab
@@ -94,14 +72,32 @@ export function PlaygroundCard({ entry }: { entry: PlaygroundEntry }) {
             <button
               type="button"
               onClick={copyLink}
-              className="flex cursor-pointer items-center gap-2 rounded-lg p-2 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+              className="flex cursor-pointer items-center gap-2.5 rounded-lg p-2.5 hover:bg-accent"
             >
               <Copy size={14} />
               <span aria-live="polite">{status || "Copy link"}</span>
             </button>
           </div>
         </details>
-      </footer>
-    </article>
+      }
+    >
+      {cover ? (
+        <div className="pointer-events-none absolute inset-0">
+          <Image
+            src={cover}
+            alt={name}
+            fill
+            sizes="(min-width: 1024px) 33vw, 100vw"
+            className="object-cover"
+          />
+        </div>
+      ) : "starter" in entry ? (
+        <div className="absolute inset-0 flex items-center justify-center bg-background">
+          <Preview card files={entry.starter} title={name + " preview"} />
+        </div>
+      ) : (
+        <DemoRenderer slug={slug} />
+      )}
+    </PreviewCard>
   );
 }

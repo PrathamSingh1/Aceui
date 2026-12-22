@@ -61,12 +61,12 @@ export default async function Page({
       >
         <Link
           href="/playground"
-          className="inline-flex items-center gap-2 text-neutral-500 hover:text-current"
+          className="inline-flex items-center gap-2 text-muted-foreground hover:text-current"
         >
           <ArrowLeft size={14} />
           Playground
         </Link>
-        <span className="text-neutral-500">/</span>
+        <span className="text-muted-foreground">/</span>
         <span className="truncate font-medium">{item.name}</span>
       </nav>
       <Workspace

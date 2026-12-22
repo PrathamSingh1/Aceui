@@ -4,9 +4,11 @@ import type { Starter } from "./sample";
 
 export function Preview({
   files,
+  card = false,
   title = "Component preview",
 }: {
   files: Starter;
+  card?: boolean;
   title?: string;
 }) {
   const frame = useRef<HTMLIFrameElement>(null);
@@ -36,7 +38,11 @@ export function Preview({
       title={title}
       sandbox="allow-scripts"
       referrerPolicy="no-referrer"
-      className="block h-full w-full border-0 bg-white"
+      className={
+        card
+          ? "block h-full w-full border-0 scheme-light"
+          : "block h-full w-full border-0 bg-white"
+      }
       srcDoc={html}
       onLoad={() =>
         frame.current?.contentWindow?.postMessage({ css: files.css }, "*")
