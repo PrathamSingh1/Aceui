@@ -24,11 +24,13 @@ export function CodeBlock({
 
   useEffect(() => {
     let cancelled = false;
-    codeToHtml(code, { lang: language, theme: "github-dark-dimmed" }).then(
-      (result) => {
-        if (!cancelled) setHtml(result);
-      },
-    );
+    codeToHtml(code, {
+      lang: language,
+      themes: { light: "github-light", dark: "github-dark-dimmed" },
+      defaultColor: false,
+    }).then((result) => {
+      if (!cancelled) setHtml(result);
+    });
     return () => {
       cancelled = true;
     };
@@ -43,23 +45,21 @@ export function CodeBlock({
   return (
     <div
       className={cn(
-        "group relative overflow-hidden rounded-lg border border-neutral-200 bg-neutral-50 dark:border-[#222] dark:bg-zinc-950",
+        "group border-border bg-code relative overflow-hidden rounded-lg border",
         className,
       )}
     >
       {/* Header bar */}
-      <div className="flex items-center justify-between border-b border-neutral-200 bg-white px-4 py-2 dark:border-[#222] dark:bg-zinc-900/80">
-        <span className="text-xs text-neutral-500 dark:text-neutral-400">
-          {language}
-        </span>
+      <div className="border-border bg-background flex items-center justify-between border-b px-4 py-2">
+        <span className="text-muted-foreground text-xs">{language}</span>
         <button
           onClick={copy}
-          className="flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-700 dark:hover:bg-neutral-800 dark:hover:text-neutral-300"
+          className="text-muted-foreground hover:bg-code-highlight hover:text-foreground flex items-center gap-1.5 rounded-md px-2 py-1 text-xs transition-colors"
         >
           {copied ? (
             <>
-              <Check className="h-3 w-3 text-emerald-400" />
-              <span className="text-emerald-400">Copied</span>
+              <Check className="text-success h-3 w-3" />
+              <span className="text-success">Copied</span>
             </>
           ) : (
             <>
@@ -81,10 +81,10 @@ export function CodeBlock({
 
       {/* Expand / Collapse button — only when expandable */}
       {expandable && !isExpanded && (
-        <div className="absolute inset-x-0 bottom-0 flex items-end justify-center bg-gradient-to-t from-zinc-950 via-zinc-950/60 to-transparent pt-12 pb-3">
+        <div className="from-code via-code/60 absolute inset-x-0 bottom-0 flex items-end justify-center bg-gradient-to-t to-transparent pt-12 pb-3">
           <button
             onClick={() => setIsExpanded(true)}
-            className="rounded-full border border-neutral-700 bg-zinc-900/80 px-4 py-1.5 text-xs font-medium text-neutral-300 backdrop-blur-sm transition-all hover:scale-105 hover:bg-zinc-800 active:scale-95"
+            className="border-border bg-surface text-code-foreground hover:bg-code-highlight rounded-full border px-4 py-1.5 text-xs font-medium backdrop-blur-sm transition-all hover:scale-105 active:scale-95"
           >
             Expand code
           </button>
@@ -95,7 +95,7 @@ export function CodeBlock({
         <div className="flex justify-center py-3">
           <button
             onClick={() => setIsExpanded(false)}
-            className="rounded-full border border-neutral-700 bg-zinc-900/80 px-4 py-1.5 text-xs font-medium text-neutral-300 backdrop-blur-sm transition-all hover:scale-105 hover:bg-zinc-800 active:scale-95"
+            className="border-border bg-surface text-code-foreground hover:bg-code-highlight rounded-full border px-4 py-1.5 text-xs font-medium backdrop-blur-sm transition-all hover:scale-105 active:scale-95"
           >
             Collapse
           </button>

@@ -27,18 +27,22 @@ export function Navbar() {
   );
 
   const pathname = usePathname();
-  if (pathname.startsWith("/template-preview/") || pathname.startsWith("/preview/")) return null;
+  if (
+    pathname.startsWith("/template-preview/") ||
+    pathname.startsWith("/preview/")
+  )
+    return null;
 
   if (!mounted) {
     return <button className="h-5 w-5" aria-label="Toggle theme"></button>;
   }
   return (
-    <div className="bg-light dark:bg-dark sticky top-0 right-0 left-0 z-50 h-[65px] w-full">
-      <div className="flex h-full items-center justify-between border-b border-neutral-300 px-3 text-sm font-medium text-neutral-800 lg:px-8 dark:border-neutral-800 dark:text-neutral-400">
+    <div className="bg-background sticky top-0 right-0 left-0 z-50 h-[65px] w-full">
+      <div className="border-border text-muted-foreground flex h-full items-center justify-between border-b px-3 text-sm font-medium lg:px-8">
         <div className="flex items-center gap-2 lg:gap-6">
           {/* logo */}
           <Link href="/">
-            <h2 className="text-xl leading-[28px] font-[700] text-neutral-800 dark:text-neutral-100">
+            <h2 className="text-foreground text-xl leading-[28px] font-[700]">
               Ace UI
             </h2>
           </Link>
@@ -46,7 +50,7 @@ export function Navbar() {
             href="/tutorials"
             aria-label="Tutorials"
             title="Tutorials"
-            className="flex items-center gap-2 rounded-lg p-1.5 hover:bg-neutral-200 dark:hover:bg-neutral-800"
+            className="hover:bg-accent flex items-center gap-2 rounded-lg p-1.5"
           >
             <IconBook size={18} />
             <span className="hidden sm:inline">Tutorials</span>
@@ -54,23 +58,23 @@ export function Navbar() {
         </div>
         <div className="flex items-center gap-2 lg:gap-4">
           {/* search */}
-          <div className="dark:bg-dark hidden items-center gap-2 rounded-lg bg-neutral-100 px-2 py-1.5 shadow-[inset_0_0_0_1px_hsl(0_0%_85%)] xl:flex dark:shadow-[inset_0_0_0_1.2px_hsl(0_0%_20%)]">
+          <div className="bg-surface ring-input hidden items-center gap-2 rounded-lg px-2 py-1.5 ring-1 ring-inset xl:flex">
             <IconSearch className="h-4 w-4" />
             <p>Search...</p>
-            <div className="flex items-center gap-0.5 rounded-md border border-neutral-200 px-1 py-0 shadow-sm dark:border-neutral-700 dark:bg-neutral-800">
+            <div className="border-border bg-muted flex items-center gap-0.5 rounded-md border px-1 py-0 shadow-sm">
               <IconCommand className="h-3 w-3" />
               <p className="text-[10px]">K</p>
             </div>
           </div>
           <div className="flex items-center gap-2 lg:gap-4">
             {/* github */}
-            <div className="group hidden cursor-pointer items-center gap-2 rounded-2xl border border-neutral-300 px-2 py-1 md:flex dark:border-neutral-900">
+            <div className="group border-border hidden cursor-pointer items-center gap-2 rounded-2xl border px-2 py-1 md:flex">
               <div className="flex gap-2">
                 <GithubLogo />
-                <span className="border-r border-r-neutral-800"></span>
+                <span className="border-border border-r"></span>
               </div>
               <div className="flex items-center gap-1">
-                <IconStar className="h-4 w-4 fill-neutral-400 stroke-neutral-400 transition-all duration-200 group-hover:fill-amber-500 group-hover:stroke-amber-500 dark:fill-neutral-600 dark:stroke-neutral-600" />
+                <IconStar className="fill-muted-foreground stroke-muted-foreground group-hover:fill-warning group-hover:stroke-warning h-4 w-4 transition-all duration-200" />
                 <p>000</p>
               </div>
             </div>
@@ -78,7 +82,10 @@ export function Navbar() {
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
               className="relative"
             >
-              <button className="relative flex size-4 cursor-pointer items-center justify-center rounded-md bg-neutral-200 p-3.5 shadow-[inset_0_0_0_2px_hsl(0_0%_85%)] active:scale-[0.97] dark:bg-neutral-800 dark:shadow-[inset_0_0_0_2px_hsl(0_0%_20%)]">
+              <button
+                aria-label="Toggle theme"
+                className="bg-muted ring-input relative flex size-4 cursor-pointer items-center justify-center rounded-md p-3.5 ring-1 ring-inset active:scale-[0.97]"
+              >
                 {theme === "dark" ? (
                   <IconMoon
                     size={12}
@@ -92,11 +99,11 @@ export function Navbar() {
                 )}
               </button>
             </div>
-            <div className="-mr-2 hidden cursor-pointer rounded-md px-3 py-2 transition-colors duration-200 hover:bg-neutral-200 sm:block dark:hover:bg-neutral-800">
+            <div className="hover:bg-accent -mr-2 hidden cursor-pointer rounded-md px-3 py-2 transition-colors duration-200 sm:block">
               <Link href="/docs">Docs</Link>
             </div>
-            <div className="hidden h-4 border-r border-neutral-600 sm:block"></div>
-            <div className="-ml-2 hidden cursor-pointer rounded-md px-3 py-2 transition-colors duration-200 hover:bg-neutral-200 sm:block dark:hover:bg-neutral-800">
+            <div className="border-border hidden h-4 border-r sm:block"></div>
+            <div className="hover:bg-accent -ml-2 hidden cursor-pointer rounded-md px-3 py-2 transition-colors duration-200 sm:block">
               <Link href="/templates">Templates</Link>
             </div>
             <Link href={`/components`}>

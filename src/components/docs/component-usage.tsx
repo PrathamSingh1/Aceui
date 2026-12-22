@@ -23,18 +23,18 @@ export function ComponentUsage({
     setTimeout(() => setCopied(false), 2000);
   }
   return (
-    <div className="group relative rounded-lg border border-neutral-800 bg-neutral-950 p-4">
-      <pre className="overflow-x-auto font-mono text-xs leading-relaxed text-neutral-300">
+    <div className="group relative rounded-lg border border-border bg-background p-4">
+      <pre className="overflow-x-auto font-mono text-xs leading-relaxed text-foreground">
         {code}
       </pre>
       <button
         onClick={copy}
-        className="absolute top-3 right-3 rounded-md p-1.5 opacity-0 transition-opacity group-hover:opacity-100 hover:bg-neutral-800"
+        className="absolute top-3 right-3 rounded-md p-1.5 opacity-0 transition-opacity group-hover:opacity-100 hover:bg-accent"
       >
         {copied ? (
-          <Check className="h-3.5 w-3.5 text-emerald-400" />
+          <Check className="h-3.5 w-3.5 text-success" />
         ) : (
-          <Copy className="h-3.5 w-3.5 text-neutral-400" />
+          <Copy className="h-3.5 w-3.5 text-muted-foreground" />
         )}
       </button>
     </div>

@@ -39,12 +39,12 @@ export function LessonView({ slug, source }: { slug: string; source: string }) {
   }
   return (
     <div className="mx-auto grid max-w-[1920px] px-4 text-sm md:grid-cols-[230px_minmax(0,1fr)] lg:px-8 xl:grid-cols-[272px_minmax(0,1fr)]">
-      <aside className="border-neutral-200 py-5 md:border-r md:pr-5 dark:border-neutral-800">
+      <aside className="border-border py-5 md:border-r md:pr-5">
         <h2 className="flex items-center gap-2 text-lg font-semibold">
           <BookOpen size={19} />
           Tutorials
         </h2>
-        <label className="my-4 flex items-center gap-2 rounded-lg border border-neutral-200 bg-neutral-100 px-3 py-2 dark:border-neutral-800 dark:bg-neutral-900">
+        <label className="my-4 flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-2">
           <Search size={15} />
           <input
             type="search"
@@ -59,18 +59,18 @@ export function LessonView({ slug, source }: { slug: string; source: string }) {
           <summary className="flex cursor-pointer list-none items-center gap-2 px-2 py-2 font-medium">
             <MousePointerClick size={16} />
             Buttons
-            <span className="ml-auto text-xs text-neutral-500">
+            <span className="ml-auto text-xs text-muted-foreground">
               {results.length}
             </span>
             <ChevronDown size={15} className="group-open:rotate-180" />
           </summary>
-          <nav className="mt-2 ml-4 space-y-1 border-l border-neutral-200 pl-2 dark:border-neutral-800">
+          <nav className="mt-2 ml-4 space-y-1 border-l border-border pl-2">
             {results.map((t) => (
               <Link
                 key={t.slug}
                 aria-current={t.slug === slug ? "page" : undefined}
                 href={"/tutorials/" + t.slug}
-                className="block rounded-lg px-2 py-2 text-neutral-500 hover:bg-neutral-100 aria-[current=page]:bg-neutral-200 aria-[current=page]:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-900 dark:aria-[current=page]:bg-neutral-800 dark:aria-[current=page]:text-white"
+                className="block rounded-lg px-2 py-2 text-muted-foreground hover:bg-accent aria-[current=page]:bg-secondary aria-[current=page]:text-foreground"
               >
                 {t.title}
               </Link>
@@ -84,13 +84,13 @@ export function LessonView({ slug, source }: { slug: string; source: string }) {
           <Link
             href={"/components/" + slug}
             aria-label="Back to component"
-            className="rounded-lg border border-neutral-200 p-2 dark:border-neutral-800"
+            className="rounded-lg border border-border p-2"
           >
             <ArrowLeft size={16} />
           </Link>
           <div>
             <h1 className="text-base font-semibold">{lesson.title}</h1>
-            <p className="mt-1 text-neutral-500 dark:text-neutral-400">
+            <p className="mt-1 text-muted-foreground">
               {lesson.summary}
             </p>
           </div>
@@ -98,7 +98,7 @@ export function LessonView({ slug, source }: { slug: string; source: string }) {
             {lesson.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-md bg-neutral-100 px-2 py-1 text-xs dark:bg-neutral-900"
+                className="rounded-md bg-surface px-2 py-1 text-xs"
               >
                 {tag}
               </span>
@@ -106,8 +106,8 @@ export function LessonView({ slug, source }: { slug: string; source: string }) {
           </div>
         </header>
         <div className="grid items-start gap-4 lg:grid-cols-2">
-          <section className="sticky top-[65px] z-10 min-w-0 rounded-xl border border-neutral-200 bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-950">
-            <div className="flex items-center gap-4 border-b border-neutral-200 p-3 dark:border-neutral-800">
+          <section className="sticky top-[65px] z-10 min-w-0 rounded-xl border border-border bg-background">
+            <div className="flex items-center gap-4 border-b border-border p-3">
               <span className="mr-auto text-xs font-semibold tracking-widest uppercase">
                 {code ? "Source" : "Preview"}
               </span>
@@ -140,7 +140,7 @@ export function LessonView({ slug, source }: { slug: string; source: string }) {
                 <DemoRenderer slug={slug} />
               </div>
             )}
-            <div className="flex justify-between px-4 pb-3 text-xs text-neutral-500">
+            <div className="flex justify-between px-4 pb-3 text-xs text-muted-foreground">
               <span aria-live="polite">
                 {lesson.steps.length - disabled.length} of {lesson.steps.length}{" "}
                 effects on
@@ -155,7 +155,7 @@ export function LessonView({ slug, source }: { slug: string; source: string }) {
             </div>
           </section>
           <section className="min-w-0 px-2 pb-24 xl:px-5">
-            <p className="py-4 text-xs font-semibold tracking-widest text-neutral-500 uppercase">
+            <p className="py-4 text-xs font-semibold tracking-widest text-muted-foreground uppercase">
               Tutorial
             </p>
             <h2 className="mb-4 text-xl font-semibold">{lesson.heading}</h2>
@@ -164,10 +164,10 @@ export function LessonView({ slug, source }: { slug: string; source: string }) {
               return (
                 <section
                   key={step.title}
-                  className="space-y-4 border-t border-neutral-200 py-6 dark:border-neutral-800"
+                  className="space-y-4 border-t border-border py-6"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="rounded-md bg-neutral-100 px-2 py-1 text-xs dark:bg-neutral-800">
+                    <span className="rounded-md bg-surface px-2 py-1 text-xs">
                       {i + 1}
                     </span>
                     <h3 className="font-semibold">{step.title}</h3>
@@ -183,18 +183,18 @@ export function LessonView({ slug, source }: { slug: string; source: string }) {
                             : [...prev, i],
                         );
                       }}
-                      className="ml-auto flex w-12 shrink-0 cursor-pointer rounded-full bg-neutral-300 p-1 shadow-inner aria-checked:justify-end aria-checked:bg-emerald-600 dark:bg-neutral-700 dark:aria-checked:bg-emerald-600"
+                      className="ml-auto flex w-12 shrink-0 cursor-pointer rounded-full bg-ring p-1 shadow-inner aria-checked:justify-end aria-checked:bg-success"
                     >
-                      <span className="size-5 rounded-full bg-white shadow" />
+                      <span className="size-5 rounded-full bg-card shadow" />
                     </button>
                   </div>
-                  <p className="leading-6 text-neutral-600 dark:text-neutral-400">
+                  <p className="leading-6 text-muted-foreground">
                     {step.body}
                   </p>
-                  <pre className="overflow-x-auto rounded-lg border border-neutral-200 bg-neutral-50 p-4 text-xs leading-5 dark:border-neutral-800 dark:bg-neutral-900">
+                  <pre className="overflow-x-auto rounded-lg border border-border bg-code text-code-foreground p-4 text-xs leading-5">
                     {step.code}
                   </pre>
-                  <p className="text-xs leading-5 text-neutral-500 italic dark:text-neutral-400">
+                  <p className="text-xs leading-5 text-muted-foreground italic">
                     {step.hint}
                   </p>
                 </section>

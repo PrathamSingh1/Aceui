@@ -116,9 +116,9 @@ export function TableOfContents({ componentPage = false }) {
       >
         <p
           className={cn(
-            "text-xs font-semibold tracking-widest text-neutral-400 uppercase",
+            "text-xs font-semibold tracking-widest text-muted-foreground uppercase",
             componentPage &&
-              "2xl:flex 2xl:items-center 2xl:gap-2 2xl:text-[11px] 2xl:tracking-normal 2xl:text-neutral-600 2xl:dark:text-neutral-400",
+              "2xl:flex 2xl:items-center 2xl:gap-2 2xl:text-[11px] 2xl:tracking-normal 2xl:text-muted-foreground",
           )}
         >
           {componentPage && (
@@ -131,7 +131,7 @@ export function TableOfContents({ componentPage = false }) {
             <span
               ref={dot}
               aria-hidden="true"
-              className="pointer-events-none absolute top-[17px] left-0 hidden size-1.5 rounded-full bg-neutral-950 2xl:block dark:bg-white"
+              className="pointer-events-none absolute top-[17px] left-0 hidden size-1.5 rounded-full bg-foreground 2xl:block"
             />
           )}
           <ul
@@ -160,9 +160,9 @@ export function TableOfContents({ componentPage = false }) {
                       }
                     }}
                     className={cn(
-                      "ml-4 block text-neutral-500 transition-colors hover:text-neutral-300",
+                      "ml-4 block text-muted-foreground transition-colors hover:text-foreground",
                       componentPage &&
-                        "2xl:ml-0 2xl:flex 2xl:h-[40px] 2xl:items-center 2xl:text-[13px] 2xl:font-medium 2xl:text-neutral-600 2xl:hover:text-black 2xl:aria-[current=location]:font-semibold 2xl:aria-[current=location]:text-neutral-950 2xl:dark:text-neutral-400 2xl:dark:hover:text-white 2xl:dark:aria-[current=location]:text-white",
+                        "2xl:ml-0 2xl:flex 2xl:h-[40px] 2xl:items-center 2xl:text-[13px] 2xl:font-medium 2xl:text-muted-foreground 2xl:hover:text-foreground 2xl:aria-[current=location]:font-semibold 2xl:aria-[current=location]:text-foreground",
                       componentPage && "2xl:pl-5",
                     )}
                   >

@@ -25,7 +25,7 @@ export function TemplateGallery({
             modal.current?.showModal();
           }}
           className={
-            "cursor-zoom-in overflow-hidden rounded-2xl bg-neutral-200 p-1 dark:bg-neutral-900 " +
+            "cursor-zoom-in overflow-hidden rounded-2xl bg-muted p-1 " +
             (wide ? "col-span-2" : "")
           }
         >
@@ -39,7 +39,7 @@ export function TemplateGallery({
             className={
               wide
                 ? "h-auto w-full rounded-xl"
-                : "aspect-[8/5] h-auto w-full rounded-xl bg-white object-contain"
+                : "aspect-[8/5] h-auto w-full rounded-xl bg-background object-contain"
             }
           />
         </button>
@@ -47,7 +47,7 @@ export function TemplateGallery({
       <dialog
         aria-label="Template screenshots"
         ref={modal}
-        className="m-auto w-[92vw] max-w-6xl rounded-xl bg-neutral-950 p-3 text-white backdrop:bg-black/80"
+        className="m-auto w-[92vw] max-w-6xl rounded-xl bg-background p-3 text-foreground backdrop:bg-overlay/80"
         onKeyDown={(e) => {
           if (e.key === "ArrowRight") move(1);
           if (e.key === "ArrowLeft") move(-1);
@@ -85,15 +85,15 @@ export function TemplateGallery({
 export function BuyNow({ details }: { details: TemplateDetails }) {
   const ref = useRef<HTMLDialogElement>(null);
   const style =
-    "inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[9px] border border-[#2875f7] bg-linear-to-b from-[#52aaff] to-[#297aff] px-3 sm:px-4 font-semibold tracking-tight text-white shadow-[inset_0_1px_1px_#ffffff80,0_2px_4px_#0002] hover:brightness-105 active:brightness-95";
+    "inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[9px] border border-brand bg-linear-to-b from-brand-highlight to-brand px-3 sm:px-4 font-semibold tracking-tight text-brand-foreground shadow-[inset_0_1px_1px_#ffffff80,0_2px_4px_#0002] hover:brightness-105 active:brightness-95";
   const label = (
     <>
       Buy now
       {details.price && (
-        <span className="flex items-center gap-1.5 border-l border-white/30 pl-2 leading-4 tabular-nums">
+        <span className="flex items-center gap-1.5 border-l border-brand-foreground/30 pl-2 leading-4 tabular-nums">
           {details.price}
           {details.originalPrice && (
-            <s className="text-white/60">{details.originalPrice}</s>
+            <s className="text-brand-foreground/60">{details.originalPrice}</s>
           )}
         </span>
       )}
@@ -113,7 +113,7 @@ export function BuyNow({ details }: { details: TemplateDetails }) {
       <dialog
         ref={ref}
         aria-label="Purchase availability"
-        className="m-auto w-[90%] max-w-sm space-y-4 rounded-2xl bg-white p-6 backdrop:bg-black/70 dark:bg-neutral-900 dark:text-white"
+        className="m-auto w-[90%] max-w-sm space-y-4 rounded-2xl bg-popover text-popover-foreground p-6 backdrop:bg-overlay/70"
       >
         <h2 className="text-xl font-semibold">Available for preview</h2>
         <p>

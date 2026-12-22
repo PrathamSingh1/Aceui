@@ -9,21 +9,21 @@ export default function InstallNextjsPage() {
   return (
     <div className="space-y-10">
       <div>
-        <h1 className="text-3xl font-bold text-white">Install Next.js</h1>
-        <p className="mt-2 text-neutral-400">
+        <h1 className="text-3xl font-bold text-foreground">Install Next.js</h1>
+        <p className="mt-2 text-muted-foreground">
           Install Next.js with Create Next App
         </p>
       </div>
 
       <section className="space-y-4">
-        <h2 className="text-xl font-semibold text-white">
+        <h2 className="text-xl font-semibold text-foreground">
           Create a new project
         </h2>
         <CodeBlock code="npx create-next-app@latest my-app" />
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-xl font-semibold text-white">
+        <h2 className="text-xl font-semibold text-foreground">
           On installation, you&apos;ll see the following prompts
         </h2>
         <CodeBlock
@@ -38,7 +38,7 @@ Would you like to customize the import alias? Yes (@/*)`}
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-xl font-semibold text-white">Start the app</h2>
+        <h2 className="text-xl font-semibold text-foreground">Start the app</h2>
         <CodeBlock code={`cd my-app\nnpm run dev`} />
       </section>
     </div>
@@ -47,11 +47,11 @@ Would you like to customize the import alias? Yes (@/*)`}
 
 function CodeBlock({ code }: { code: string }) {
   return (
-    <div className="rounded-lg border border-neutral-800 bg-neutral-900 p-4">
-      <pre className="overflow-x-auto font-mono text-sm whitespace-pre text-neutral-200">
+    <div className="rounded-lg border border-border bg-surface p-4">
+      <pre className="overflow-x-auto font-mono text-sm whitespace-pre text-foreground">
         {code.split("\n").map((line, i) => (
           <div key={i} className="flex gap-4">
-            <span className="w-4 shrink-0 text-right text-neutral-600 select-none">
+            <span className="w-4 shrink-0 text-right text-code-number select-none">
               {i + 1}
             </span>
             <span>{line}</span>

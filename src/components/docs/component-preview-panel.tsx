@@ -29,11 +29,11 @@ export function ComponentPreviewPanel({
   // ── FULLSCREEN MODE ──────────────────────────────────────────
   if (isExpanded) {
     return (
-      <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black">
+      <div className="bg-background fixed inset-0 z-[60] flex items-center justify-center">
         {/* Only element: floating minimize button in top-right */}
         <button
           onClick={() => setIsExpanded(false)}
-          className="absolute top-4 right-4 z-10 rounded-md p-1.5 text-neutral-400 transition-colors hover:bg-neutral-800 hover:text-white"
+          className="text-muted-foreground hover:bg-accent hover:text-foreground absolute top-4 right-4 z-10 rounded-md p-1.5 transition-colors"
           title="Exit fullscreen"
         >
           <Minimize2 className="h-4 w-4" />
@@ -51,7 +51,7 @@ export function ComponentPreviewPanel({
       {/* Top bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         {/* Preview / Code toggle */}
-        <div className="flex items-center gap-1 rounded-lg border border-neutral-200 bg-neutral-100 px-1 py-1 dark:border-neutral-800 dark:bg-neutral-900">
+        <div className="border-border bg-surface flex items-center gap-1 rounded-lg border px-1 py-1">
           {(["preview", "code"] as const).map((t) => (
             <button
               key={t}
@@ -59,8 +59,8 @@ export function ComponentPreviewPanel({
               className={cn(
                 "flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm transition-colors",
                 tab === t
-                  ? "bg-white text-neutral-900 shadow-sm dark:bg-neutral-700 dark:text-white"
-                  : "text-neutral-500 hover:text-neutral-700 dark:hover:text-neutral-300",
+                  ? "bg-popover text-popover-foreground shadow-sm"
+                  : "text-muted-foreground hover:text-foreground",
               )}
             >
               {t === "preview" ? (
@@ -74,25 +74,25 @@ export function ComponentPreviewPanel({
         </div>
 
         {/* CLI bar with copy + expand */}
-        <div className="min-w-0 max-w-full rounded-xl bg-neutral-200 p-1 dark:bg-[#171717]">
-          <div className="flex max-w-full min-w-0 flex-1 items-center justify-between gap-2 rounded-lg border border-neutral-200 bg-neutral-100 px-2 py-1 dark:border-neutral-800 dark:bg-neutral-900">
-            <code className="truncate font-mono text-xs text-neutral-600 dark:text-neutral-300">
+        <div className="bg-muted max-w-full min-w-0 rounded-xl p-1">
+          <div className="border-border bg-surface flex max-w-full min-w-0 flex-1 items-center justify-between gap-2 rounded-lg border px-2 py-1">
+            <code className="text-muted-foreground truncate font-mono text-xs">
               {installCommand}
             </code>
             <div className="flex shrink-0 items-center gap-1">
               <button
                 onClick={copy}
-                className="rounded-md p-1.5 text-neutral-400 transition-colors hover:bg-neutral-200 hover:text-neutral-700 dark:hover:bg-neutral-800 dark:hover:text-neutral-200"
+                className="text-muted-foreground hover:bg-accent hover:text-foreground rounded-md p-1.5 transition-colors"
               >
                 {copied ? (
-                  <Check className="h-3.5 w-3.5 text-emerald-400" />
+                  <Check className="text-success h-3.5 w-3.5" />
                 ) : (
                   <Copy className="h-3.5 w-3.5" />
                 )}
               </button>
               <button
                 onClick={() => setIsExpanded(true)}
-                className="rounded-md p-1.5 text-neutral-400 transition-colors hover:bg-neutral-200 hover:text-neutral-700 dark:hover:bg-neutral-800 dark:hover:text-neutral-200"
+                className="text-muted-foreground hover:bg-accent hover:text-foreground rounded-md p-1.5 transition-colors"
                 title="Fullscreen preview"
               >
                 <Maximize2 className="h-3.5 w-3.5" />
@@ -104,10 +104,10 @@ export function ComponentPreviewPanel({
 
       {/* Preview panel */}
       {tab === "preview" && (
-        <div className="rounded-xl bg-neutral-200 p-2.5 dark:bg-[#171717]">
+        <div className="bg-muted rounded-xl p-2.5">
           <div
             id="preview"
-            className="relative flex min-h-[500px] w-full 2xl:min-h-[640px] scroll-mt-24 items-center justify-center rounded-md border border-neutral-200 bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-950"
+            className="border-border bg-background relative flex min-h-[500px] w-full scroll-mt-24 items-center justify-center rounded-md border 2xl:min-h-[640px]"
           >
             {children}
           </div>

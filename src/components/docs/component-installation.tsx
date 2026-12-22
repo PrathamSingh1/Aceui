@@ -30,7 +30,7 @@ export function ComponentInstallation({
   return (
     <div className="space-y-4">
       {/* Tab switcher */}
-      <div className="flex gap-2 border-b border-neutral-200 dark:border-neutral-800">
+      <div className="flex gap-2 border-b border-border">
         {(["cli", "manual"] as const).map((t) => (
           <button
             key={t}
@@ -38,8 +38,8 @@ export function ComponentInstallation({
             className={cn(
               "pb-2 text-sm capitalize transition-colors",
               tab === t
-                ? "border-b-2 border-neutral-900 text-neutral-900 dark:border-white dark:text-white"
-                : "text-neutral-500 hover:text-neutral-700 dark:hover:text-neutral-300",
+                ? "border-b-2 border-primary text-foreground"
+                : "text-muted-foreground hover:text-foreground",
             )}
           >
             {t === "cli" ? "CLI" : "Manual"}
@@ -58,9 +58,9 @@ export function ComponentInstallation({
       )}
 
       {tab === "manual" && (
-        <ol className="space-y-6 text-sm text-neutral-700 dark:text-neutral-300">
+        <ol className="space-y-6 text-sm text-foreground">
           <li>
-            <p className="mb-2 font-medium text-neutral-900 dark:text-white">
+            <p className="mb-2 font-medium text-foreground">
               1. Install dependencies
             </p>
             <CodeBlock
@@ -70,7 +70,7 @@ export function ComponentInstallation({
             />
           </li>
           <li>
-            <p className="mb-2 font-medium text-neutral-900 dark:text-white">
+            <p className="mb-2 font-medium text-foreground">
               2. Add the cn() utility to lib/utils.ts
             </p>
             <CodeBlock
@@ -80,7 +80,7 @@ export function ComponentInstallation({
             />
           </li>
           <li>
-            <p className="mb-2 font-medium text-neutral-900 dark:text-white">
+            <p className="mb-2 font-medium text-foreground">
               3. Copy the component source
             </p>
             <CodeBlock
@@ -106,18 +106,18 @@ function CodeBlock({
   copied: boolean;
 }) {
   return (
-    <div className="group relative rounded-lg bg-neutral-950 p-4 text-sm text-neutral-100">
+    <div className="group relative rounded-lg bg-background p-4 text-sm text-foreground">
       <pre className="overflow-x-auto font-mono text-xs leading-relaxed whitespace-pre">
         {code}
       </pre>
       <button
         onClick={onCopy}
-        className="absolute top-3 right-3 rounded-md p-1.5 opacity-0 transition-opacity group-hover:opacity-100 hover:bg-neutral-800"
+        className="absolute top-3 right-3 rounded-md p-1.5 opacity-0 transition-opacity group-hover:opacity-100 hover:bg-accent"
       >
         {copied ? (
-          <Check className="h-3.5 w-3.5 text-green-400" />
+          <Check className="h-3.5 w-3.5 text-success" />
         ) : (
-          <Copy className="h-3.5 w-3.5 text-neutral-400" />
+          <Copy className="h-3.5 w-3.5 text-muted-foreground" />
         )}
       </button>
     </div>

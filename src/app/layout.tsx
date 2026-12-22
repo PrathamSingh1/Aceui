@@ -7,7 +7,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { DevToolbar } from "@/components/dev-toolbar";
 import { Navbar } from "@/components/layout/navbar";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
   title: "AceUI — Animated React Components",
@@ -22,7 +22,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={inter.className} suppressHydrationWarning>
+      <body className={inter.variable + " font-sans"} suppressHydrationWarning>
         <ThemeProvider>
           <Navbar />
           {children}

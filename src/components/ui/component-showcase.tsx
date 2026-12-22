@@ -42,7 +42,7 @@ export function ComponentShowcase({
     <div className="w-full space-y-4">
       <div id="overview" className="scroll-mt-24">
         <p className="mb-2 text-sm">
-          <span className="dark:text-neutral-400">
+          <span className="text-muted-foreground">
             <Link
               href={
                 "/components/category/" +
@@ -57,10 +57,10 @@ export function ComponentShowcase({
           </span>
           {title}
         </p>
-        <h1 className="text-4xl font-bold text-neutral-900 dark:text-neutral-200 dark:text-shadow-md">
+        <h1 className="text-4xl font-bold text-foreground dark:text-shadow-md">
           {title}
         </h1>
-        <p className="text-md mt-2 text-neutral-500 dark:text-neutral-400">
+        <p className="text-md mt-2 text-muted-foreground">
           {description}
         </p>
       </div>

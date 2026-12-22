@@ -20,6 +20,7 @@ const docsNav = [
   { label: "Install Tailwind CSS", href: "/docs/install-tailwind" },
   { label: "Add utilities", href: "/docs/add-utilities" },
   { label: "CLI", href: "/docs/cli" },
+  { label: "Theming", href: "/docs/theming" },
 ];
 
 type Entry = { href: string; label: string; fresh?: boolean };
@@ -76,8 +77,8 @@ export function Sidebar() {
                 "flex items-center gap-2 font-semibold",
                 items.length
                   ? "absolute top-1.5 left-4 z-10 w-fit leading-5"
-                  : "h-8 rounded-lg pl-4 hover:bg-neutral-200 dark:hover:bg-neutral-800",
-                !items.length && active && "bg-neutral-200 dark:bg-neutral-800",
+                  : "hover:bg-sidebar-accent h-8 rounded-lg pl-4",
+                !items.length && active && "bg-sidebar-accent",
               )}
             >
               <Icon size={16} />
@@ -94,8 +95,8 @@ export function Sidebar() {
                 <summary
                   aria-label={"Toggle " + label}
                   className={cn(
-                    "flex h-8 w-full cursor-pointer list-none items-center justify-end rounded-lg pr-3 hover:bg-neutral-200 dark:hover:bg-neutral-800",
-                    active && "bg-neutral-200 dark:bg-neutral-800",
+                    "hover:bg-sidebar-accent flex h-8 w-full cursor-pointer list-none items-center justify-end rounded-lg pr-3",
+                    active && "bg-sidebar-accent",
                   )}
                 >
                   <ChevronDown size={14} className="group-open:rotate-180" />
@@ -109,11 +110,11 @@ export function Sidebar() {
                         }
                         href={item.href}
                         title={item.label}
-                        className="flex min-h-7 items-center justify-between gap-2 rounded-lg px-2 py-1 text-neutral-600 hover:bg-neutral-200 aria-[current=page]:bg-neutral-200 aria-[current=page]:font-medium dark:text-neutral-400 dark:hover:bg-neutral-800 dark:aria-[current=page]:bg-neutral-800 dark:aria-[current=page]:text-white"
+                        className="text-muted-foreground hover:bg-sidebar-accent aria-[current=page]:bg-sidebar-accent aria-[current=page]:text-sidebar-accent-foreground flex min-h-7 items-center justify-between gap-2 rounded-lg px-2 py-1 aria-[current=page]:font-medium"
                       >
                         <span className="truncate">{item.label}</span>
                         {item.fresh && (
-                          <span className="rounded-md bg-emerald-500/15 px-1.5 text-[10px] font-medium text-green-500">
+                          <span className="bg-success/15 text-success rounded-md px-1.5 text-[10px] font-medium">
                             New
                           </span>
                         )}
@@ -133,7 +134,7 @@ export function MobileSidebar() {
   return (
     <details
       key={usePathname()}
-      className="border-b border-neutral-200 py-3 md:hidden dark:border-neutral-800"
+      className="border-sidebar-border border-b py-3 md:hidden"
     >
       <summary className="cursor-pointer text-sm font-semibold">
         Browse library

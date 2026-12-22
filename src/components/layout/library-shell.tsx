@@ -6,38 +6,20 @@ export default function ComponentsLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="bg-light dark:bg-dark w-full flex-1 items-start px-4 md:grid md:grid-cols-[252px_12px_minmax(0,1fr)] md:gap-5 md:px-8 lg:gap-6">
+    <div className="bg-background w-full flex-1 items-start px-4 md:grid md:grid-cols-[252px_12px_minmax(0,1fr)] md:gap-5 md:px-8 lg:gap-6">
       {/* Sidebar */}
       <MobileSidebar />
-      <aside className="fixed top-[65px] z-30 hidden h-[calc(100vh-65px)] w-full shrink-0 overflow-y-auto md:sticky md:block">
+      <aside className="bg-sidebar text-sidebar-foreground fixed top-[65px] z-30 hidden h-[calc(100vh-65px)] w-full shrink-0 overflow-y-auto md:sticky md:block">
         <Sidebar />
       </aside>
 
       {/* Divider */}
       <div className="relative hidden h-[calc(100vh-65px)] w-full opacity-60 md:sticky md:top-[65px] md:block">
-        {/* Light mode */}
-        <div
-          className="absolute inset-0 border-r border-l border-neutral-200 dark:hidden"
-          style={{
-            backgroundImage:
-              "repeating-linear-gradient(-45deg, rgba(0,0,0,0.06), rgba(0,0,0,0.06) 1px, transparent 1px, transparent 6px)",
-            backgroundSize: "16px 16px",
-          }}
-        />
-
-        {/* Dark mode */}
-        <div
-          className="absolute inset-0 hidden border-r border-l border-white/10 dark:block"
-          style={{
-            backgroundImage:
-              "repeating-linear-gradient(-45deg, rgba(255,255,255,0.1), rgba(255,255,255,0.1) 1px, transparent 1px, transparent 6px)",
-            backgroundSize: "16px 16px",
-          }}
-        />
+        <div className="sidebar-divider border-sidebar-border absolute inset-0 border-x" />
       </div>
 
       {/* Main content */}
-      <main className="bg-light dark:bg-dark relative min-w-0 py-3 lg:py-4">
+      <main className="bg-background relative min-w-0 py-3 lg:py-4">
         <div className="w-full min-w-0">{children}</div>
       </main>
     </div>

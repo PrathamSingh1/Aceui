@@ -13,7 +13,7 @@ export const Hero = ({ className }: { className?: string }) => {
         <Heading as="h1" className="mt-[50px] text-center text-6xl font-bold">
           Craft exceptional experiences <br></br> with modern interfaces
         </Heading>
-        <p className="mt-4 text-center text-base text-neutral-600 dark:text-neutral-400">
+        <p className="mt-4 text-center text-base text-muted-foreground">
           Beautiful components, thoughtful interactions, and refined animations
           designed to feel effortless. <br></br> Copy, customize, and create
           exceptional user experiences in minutes.

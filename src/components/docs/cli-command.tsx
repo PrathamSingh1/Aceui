@@ -90,9 +90,9 @@ export function CLICommand({ componentName }: { componentName: string }) {
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border border-neutral-200 bg-neutral-100 dark:border-neutral-800 dark:bg-[#161616]">
+    <div className="overflow-hidden rounded-xl border border-border bg-surface">
       {/* Tab bar */}
-      <div className="flex items-center justify-between border-b border-neutral-200 bg-white px-3 py-2 dark:border-neutral-800 dark:bg-black">
+      <div className="flex items-center justify-between border-b border-border bg-background px-3 py-2">
         <div className="flex items-center gap-1">
           {PM_TABS.map((pm) => (
             <button
@@ -101,13 +101,13 @@ export function CLICommand({ componentName }: { componentName: string }) {
               className={cn(
                 "relative flex items-center gap-2 rounded-none border-t-2 border-transparent px-4 py-2 text-sm font-medium transition-colors",
                 activePm === pm.id
-                  ? "text-neutral-900 dark:text-white"
-                  : "text-neutral-500 hover:text-neutral-700 dark:hover:text-neutral-300",
+                  ? "text-foreground"
+                  : "text-muted-foreground hover:text-foreground",
               )}
             >
               {/* Active underline */}
               {activePm === pm.id && (
-                <span className="absolute right-0 bottom-[-9px] left-0 h-[2px] rounded-full bg-neutral-900 dark:bg-white" />
+                <span className="absolute right-0 bottom-[-9px] left-0 h-[2px] rounded-full bg-foreground" />
               )}
               {pm.icon}
               {pm.label}
@@ -117,10 +117,10 @@ export function CLICommand({ componentName }: { componentName: string }) {
 
         <button
           onClick={copy}
-          className="flex h-8 w-8 items-center justify-center rounded-md border border-neutral-200 bg-neutral-100 text-neutral-500 transition-all hover:text-neutral-900 active:scale-95 dark:border-neutral-700 dark:bg-neutral-800 dark:hover:text-white"
+          className="flex h-8 w-8 items-center justify-center rounded-md border border-border bg-surface text-muted-foreground transition-all hover:text-foreground active:scale-95"
         >
           {copied ? (
-            <Check className="h-4 w-4 text-emerald-500" />
+            <Check className="h-4 w-4 text-success" />
           ) : (
             <Copy className="h-4 w-4" />
           )}
@@ -129,7 +129,7 @@ export function CLICommand({ componentName }: { componentName: string }) {
 
       {/* Command */}
       <div className="px-4 py-3">
-        <code className="font-mono text-sm text-neutral-700 dark:text-neutral-300">
+        <code className="font-mono text-sm text-foreground">
           {command}
         </code>
       </div>
