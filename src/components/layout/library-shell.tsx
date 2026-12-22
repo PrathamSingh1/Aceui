@@ -6,7 +6,7 @@ export default function ComponentsLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="bg-background w-full flex-1 items-start px-4 md:grid md:grid-cols-[304px_12px_minmax(0,1fr)] md:pr-8 md:pl-0 lg:grid-cols-[308px_12px_minmax(0,1fr)]">
+    <div className="bg-background w-full flex-1 items-start px-4 md:grid md:grid-cols-[256px_12px_minmax(0,1fr)] md:pr-8 md:pl-0 lg:grid-cols-[256px_12px_minmax(0,1fr)]">
       {/* Sidebar */}
       <MobileSidebar />
       <aside className="bg-sidebar text-sidebar-foreground fixed top-[65px] z-30 hidden h-[calc(100vh-65px)] w-full shrink-0 overflow-y-auto md:sticky md:block">

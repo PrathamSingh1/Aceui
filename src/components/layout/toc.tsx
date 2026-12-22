@@ -3,12 +3,42 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AlignLeft } from "@/components/icons/duotone";
-import { cn } from "@/lib/utils";
 
-const sections = ["Overview", "Preview", "Installation", "Usage", "Props"];
+const componentSections = [
+  "Overview",
+  "Preview",
+  "Installation",
+  "Usage",
+  "Props",
+];
+
+const guides: Record<string, string[]> = {
+  "/docs/install-nextjs": [
+    "Overview",
+    "Create a new project",
+    "Installation prompts",
+    "Start the app",
+  ],
+  "/docs/cli": [
+    "Overview",
+    "Initialization",
+    "Add a component",
+    "Namespaced shortcut",
+  ],
+  "/docs/theming": [
+    "Overview",
+    "Change the site palette",
+    "Override one component",
+    "Write a portable component",
+  ],
+};
+function anchor(label: string) {
+  return label.toLowerCase().replaceAll(" ", "-");
+}
 
 export function TableOfContents({ componentPage = false }) {
   const pathname = usePathname();
+  const sections = componentPage ? componentSections : guides[pathname];
   const dot = useRef<HTMLSpanElement>(null);
   const [current, setCurrent] = useState("overview");
 
@@ -59,35 +89,37 @@ export function TableOfContents({ componentPage = false }) {
     position();
     window.addEventListener("resize", position);
     return () => window.removeEventListener("resize", position);
-  }, [current]);
+  }, [current, pathname]);
 
   useEffect(() => {
-    if (!componentPage) return;
-    const wide = window.matchMedia("(min-width: 96rem)");
+    if (!sections) return;
+    const wide = window.matchMedia("(min-width: 80rem)");
     const update = () => {
       if (!wide.matches) return;
       const targets = sections.map(
         (label) =>
-          document.getElementById(label.toLowerCase()) ??
+          document.getElementById(anchor(label)) ??
           (label === "Preview" ? document.getElementById("code") : null),
       );
       let index = 0;
+      const fits = document.documentElement.scrollHeight <= window.innerHeight;
       const bottom =
+        window.scrollY > 0 &&
         window.scrollY + window.innerHeight >=
-        document.documentElement.scrollHeight - 2;
+          document.documentElement.scrollHeight - 2;
       targets.forEach((el, i) => {
         if (el && (bottom || el.getBoundingClientRect().top <= 100)) index = i;
       });
       const hashIndex = sections.findIndex(
-        (label) => "#" + label.toLowerCase() === location.hash,
+        (label) => "#" + anchor(label) === location.hash,
       );
       if (
-        bottom &&
+        (bottom || fits) &&
         targets[hashIndex] &&
-        targets[hashIndex].getBoundingClientRect().top >= 90
+        (targets[hashIndex].getBoundingClientRect().top >= 90 || fits)
       )
         index = hashIndex;
-      setCurrent(sections[index].toLowerCase());
+      setCurrent(anchor(sections[index]));
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
@@ -98,73 +130,44 @@ export function TableOfContents({ componentPage = false }) {
       window.removeEventListener("resize", update);
       window.removeEventListener("hashchange", update);
     };
-  }, [componentPage, pathname]);
+  }, [sections, pathname]);
+
+  if (!sections) return null;
 
   return (
     <nav
       aria-label="On this page"
-      className={cn(
-        "mt-4 hidden xl:block",
-        componentPage && "2xl:sticky 2xl:top-24 2xl:mt-6",
-      )}
+      className="sticky top-24 mt-6 hidden xl:block"
     >
-      <div
-        className={cn(
-          "sticky top-20 space-y-2",
-          componentPage && "2xl:space-y-5",
-        )}
-      >
-        <p
-          className={cn(
-            "text-xs font-semibold tracking-widest text-muted-foreground uppercase",
-            componentPage &&
-              "2xl:flex 2xl:items-center 2xl:gap-2 2xl:text-[11px] 2xl:tracking-normal 2xl:text-muted-foreground",
-          )}
-        >
-          {componentPage && (
-            <AlignLeft size={14} className="hidden 2xl:block" aria-hidden />
-          )}{" "}
+      <div className="space-y-5">
+        <p className="text-muted-foreground flex items-center gap-2 text-[11px] font-semibold uppercase">
+          <AlignLeft size={14} aria-hidden />
           On this page
         </p>
         <div className="relative">
-          {componentPage && (
-            <span
-              ref={dot}
-              aria-hidden="true"
-              className="pointer-events-none absolute top-[17px] left-0 hidden size-1.5 rounded-full bg-foreground 2xl:block"
-            />
-          )}
-          <ul
-            className={cn(
-              "space-y-1.5 text-sm",
-              componentPage && "2xl:space-y-0",
-            )}
-          >
+          <span
+            ref={dot}
+            aria-hidden="true"
+            className="bg-foreground pointer-events-none absolute top-[17px] left-0 size-1.5 rounded-full"
+          />
+          <ul>
             {sections.map((label) => {
-              const id = label.toLowerCase();
+              const id = anchor(label);
               return (
                 <li key={id}>
                   <a
                     href={"#" + id}
-                    aria-current={
-                      componentPage && current === id ? "location" : undefined
-                    }
-                    onClick={(e) => {
+                    aria-current={current === id ? "location" : undefined}
+                    onClick={(event) => {
                       if (
-                        componentPage &&
                         id === "preview" &&
                         !document.getElementById("preview")
                       ) {
-                        e.preventDefault();
+                        event.preventDefault();
                         document.getElementById("code")?.scrollIntoView();
                       }
                     }}
-                    className={cn(
-                      "ml-4 block text-muted-foreground transition-colors hover:text-foreground",
-                      componentPage &&
-                        "2xl:ml-0 2xl:flex 2xl:h-[40px] 2xl:items-center 2xl:text-[13px] 2xl:font-medium 2xl:text-muted-foreground 2xl:hover:text-foreground 2xl:aria-[current=location]:font-semibold 2xl:aria-[current=location]:text-foreground",
-                      componentPage && "2xl:pl-5",
-                    )}
+                    className="text-muted-foreground hover:text-foreground aria-[current=location]:text-foreground flex min-h-10 items-center py-2 pl-5 text-[13px] font-medium transition-colors aria-[current=location]:font-semibold"
                   >
                     {label}
                   </a>

@@ -4,14 +4,24 @@ export default function CliPage() {
   return (
     <div className="space-y-10">
       <div>
-        <h1 className="text-3xl font-bold text-foreground">CLI</h1>
-        <p className="mt-2 text-muted-foreground">
+        <h1
+          id="overview"
+          className="text-foreground scroll-mt-24 text-3xl font-bold"
+        >
+          CLI
+        </h1>
+        <p className="text-muted-foreground mt-2">
           Install AceUI components with the shadcn CLI and registry.
         </p>
       </div>
 
       <section className="space-y-4">
-        <h2 className="text-xl font-semibold text-foreground">Initialization</h2>
+        <h2
+          id="initialization"
+          className="text-foreground scroll-mt-24 text-xl font-semibold"
+        >
+          Initialization
+        </h2>
         <p className="text-muted-foreground">
           Run this once in your project before adding components.
         </p>
@@ -19,7 +29,12 @@ export default function CliPage() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-xl font-semibold text-foreground">Add a component</h2>
+        <h2
+          id="add-a-component"
+          className="text-foreground scroll-mt-24 text-xl font-semibold"
+        >
+          Add a component
+        </h2>
         <p className="text-muted-foreground">
           Use the registry URL from any component&apos;s page.
         </p>
@@ -29,7 +44,10 @@ export default function CliPage() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-xl font-semibold text-foreground">
+        <h2
+          id="namespaced-shortcut"
+          className="text-foreground scroll-mt-24 text-xl font-semibold"
+        >
           Namespaced shortcut
         </h2>
         <p className="text-muted-foreground">

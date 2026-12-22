@@ -63,7 +63,7 @@ export function Sidebar() {
     })),
   ];
   return (
-    <nav aria-label="Library" className="my-4 space-y-2 text-sm">
+    <nav aria-label="Library" className="my-4 space-y-2 p-2 text-[13px]">
       {groups.map(({ label, href, icon: Icon, items }) => {
         const active =
           pathname === href ||
@@ -101,7 +101,7 @@ export function Sidebar() {
                 >
                   <ChevronDown size={14} className="group-open:rotate-180" />
                 </summary>
-                <ul className="mt-2 mr-2 ml-8 space-y-0.5 md:mx-0">
+                <ul className="mt-2 mr-2 ml-8 space-y-0.5 px-4 md:mx-0">
                   {items.map((item) => (
                     <li key={item.href}>
                       <Link

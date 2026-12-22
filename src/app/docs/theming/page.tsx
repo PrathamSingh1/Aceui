@@ -10,7 +10,12 @@ export default function ThemingPage() {
   return (
     <article className="[&_p]:text-muted-foreground max-w-2xl space-y-10 pb-12 [&_p]:leading-7">
       <header className="space-y-3">
-        <h1 className="text-3xl font-bold tracking-tight">Theming</h1>
+        <h1
+          id="overview"
+          className="scroll-mt-24 text-3xl font-bold tracking-tight"
+        >
+          Theming
+        </h1>
         <p>
           The Ace UI site uses shared colors for light and dark mode. Each
           installable button also includes its own defaults, so you can use it
@@ -18,7 +23,12 @@ export default function ThemingPage() {
         </p>
       </header>
       <section className="space-y-4">
-        <h2 className="text-xl font-semibold">Change the site palette</h2>
+        <h2
+          id="change-the-site-palette"
+          className="scroll-mt-24 text-xl font-semibold"
+        >
+          Change the site palette
+        </h2>
         <p>
           In <code>src/app/globals.css</code>, edit <code>:root</code> for the
           default colors and <code>.dark</code> for dark mode overrides. The{" "}
@@ -36,7 +46,12 @@ export default function ThemingPage() {
         />
       </section>
       <section className="space-y-4">
-        <h2 className="text-xl font-semibold">Override one component</h2>
+        <h2
+          id="override-one-component"
+          className="scroll-mt-24 text-xl font-semibold"
+        >
+          Override one component
+        </h2>
         <p>
           Each button defines its own colors. Compose the second button with the
           named parts exported by the same file, or use{" "}
@@ -60,7 +75,12 @@ export default function ThemingPage() {
         />
       </section>
       <section className="space-y-4">
-        <h2 className="text-xl font-semibold">Write a portable component</h2>
+        <h2
+          id="write-a-portable-component"
+          className="scroll-mt-24 text-xl font-semibold"
+        >
+          Write a portable component
+        </h2>
         <p>
           For code you distribute, give custom properties a fallback. This
           button uses the host theme’s primary colors when available and falls
