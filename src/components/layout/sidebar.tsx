@@ -101,7 +101,7 @@ export function Sidebar() {
                 >
                   <ChevronDown size={14} className="group-open:rotate-180" />
                 </summary>
-                <ul className="mt-2 mr-2 ml-8 space-y-0.5">
+                <ul className="mt-2 mr-2 ml-8 space-y-0.5 md:mx-0">
                   {items.map((item) => (
                     <li key={item.href}>
                       <Link
@@ -110,7 +110,7 @@ export function Sidebar() {
                         }
                         href={item.href}
                         title={item.label}
-                        className="text-muted-foreground hover:bg-sidebar-accent aria-[current=page]:bg-sidebar-accent aria-[current=page]:text-sidebar-accent-foreground flex min-h-7 items-center justify-between gap-2 rounded-lg px-2 py-1 aria-[current=page]:font-medium"
+                        className="text-muted-foreground hover:bg-sidebar-accent aria-[current=page]:bg-sidebar-accent aria-[current=page]:text-sidebar-accent-foreground flex min-h-7 items-center justify-between gap-2 rounded-lg px-2 py-1 aria-[current=page]:font-medium md:pr-4 md:pl-10"
                       >
                         <span className="truncate">{item.label}</span>
                         {item.fresh && (
