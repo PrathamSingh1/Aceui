@@ -1,44 +1,65 @@
 "use client";
 
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentPropsWithoutRef, CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 
 export const accents = {
-  lime: "#d4f740",
-  sky: "#64ceff",
-  rose: "#ff86a2",
-  amber: "#ffbd4a",
-  emerald: "#52e4ac",
-  violet: "#b697ff",
-  orange: "#ff904a",
-  magenta: "#f37adf",
+  lime: "var(--demo-lime,#d4f740)",
+  sky: "var(--demo-sky,#64ceff)",
+  rose: "var(--demo-rose,#ff86a2)",
+  amber: "var(--demo-amber,#ffbd4a)",
+  emerald: "var(--demo-emerald,#52e4ac)",
+  violet: "var(--demo-violet,#b697ff)",
+  orange: "var(--demo-orange,#ff904a)",
+  magenta: "var(--demo-magenta,#f37adf)",
 };
 
 type Props = ComponentPropsWithoutRef<"button"> & {
   accent?: keyof typeof accents;
 };
 
-export function BookADemoButton({
+type PartProps = ComponentPropsWithoutRef<"span">;
+
+export function BookADemoRoot({
   accent = "lime",
-  children = "Book a demo",
   type = "button",
   className,
+  style,
   ...props
 }: Props) {
   return (
     <button
       {...props}
       type={type}
+      style={{ "--demo-accent": accents[accent], ...style } as CSSProperties}
       className={cn(
-        "group/demo inline-flex cursor-pointer items-center gap-3 rounded-2xl bg-gradient-to-b from-neutral-800 to-neutral-950 p-1 pr-5 text-sm font-semibold tracking-tight text-white shadow-[inset_0_1px_1px_#ffffff35,0_2px_4px_#0003] outline-offset-4 enabled:active:scale-[.98] disabled:cursor-default disabled:opacity-50 motion-safe:transition-transform motion-safe:duration-150",
+        "group/demo inline-flex cursor-pointer items-center gap-3 rounded-2xl bg-gradient-to-b from-[var(--demo-start,#262626)] to-[var(--demo-end,#0a0a0a)] p-1 pr-5 text-sm font-semibold tracking-tight text-[color:var(--demo-text,#fff)] shadow-[inset_0_1px_1px_#ffffff35,0_2px_4px_#0003] outline-offset-4 enabled:active:scale-[.98] disabled:cursor-default disabled:opacity-50 motion-safe:transition-transform motion-safe:duration-150",
+        className,
+      )}
+    />
+  );
+}
+
+export function BookADemoIcon({
+  children,
+  className,
+  style,
+  ...props
+}: PartProps) {
+  return (
+    <span
+      aria-hidden="true"
+      {...props}
+      style={{
+        backgroundColor: "var(--demo-accent, var(--demo-lime, #d4f740))",
+        ...style,
+      }}
+      className={cn(
+        "relative grid size-10 place-items-center overflow-hidden rounded-xl text-[color:var(--demo-icon,#0a0a0a)] shadow-[inset_0_1px_2px_#ffffff90]",
         className,
       )}
     >
-      <span
-        aria-hidden="true"
-        style={{ backgroundColor: accents[accent] }}
-        className="relative grid size-10 place-items-center overflow-hidden rounded-xl text-neutral-950 shadow-[inset_0_1px_2px_#ffffff90]"
-      >
+      {children ?? (
         <span className="absolute inset-0 flex w-[200%] -translate-x-1/2 motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-[cubic-bezier(.23,1,.32,1)] motion-safe:group-hover/demo:translate-x-0 motion-safe:group-focus-visible/demo:translate-x-0">
           {[0, 1].map((i) => (
             <svg
@@ -62,9 +83,30 @@ export function BookADemoButton({
             </svg>
           ))}
         </span>
-      </span>
-      {children}
-    </button>
+      )}
+    </span>
   );
 }
+
+export function BookADemoLabel({
+  children = "Book a demo",
+  ...props
+}: PartProps) {
+  return <span {...props}>{children}</span>;
+}
+
+function DemoButton({ children, ...props }: Props) {
+  return (
+    <BookADemoRoot {...props}>
+      <BookADemoIcon />
+      <BookADemoLabel>{children}</BookADemoLabel>
+    </BookADemoRoot>
+  );
+}
+
+export const BookADemoButton = Object.assign(DemoButton, {
+  Root: BookADemoRoot,
+  Icon: BookADemoIcon,
+  Label: BookADemoLabel,
+});
 export default BookADemoButton;

@@ -65,14 +65,14 @@ const BevelButton = React.forwardRef<HTMLButtonElement, BevelButtonProps>(
         ref={ref}
         data-bevel=""
         className={cn(
-          "relative inline-flex items-center justify-center rounded-[8px] border border-solid border-transparent px-[10px] py-[10px] text-[12px] font-normal leading-none text-white focus-visible:outline-2 focus-visible:outline-offset-4 transition-transform active:scale-[0.98]",
+          "relative inline-flex items-center justify-center rounded-[8px] border border-solid border-transparent px-[10px] py-[10px] text-[12px] font-normal leading-none text-[color:var(--bevel-text,#fff)] focus-visible:outline-2 focus-visible:outline-offset-4 transition-transform active:scale-[0.98]",
           className,
         )}
         style={{
           fontFamily:
             '"Inter", ui-sans-serif, system-ui, -apple-system, sans-serif',
           background:
-            "linear-gradient(#2d2d2d, #2d2d2d) padding-box, linear-gradient(var(--bevel-angle, 180deg), rgba(255,255,255,0.65) 0%, rgba(255,255,255,0.08) 38%, rgba(0,0,0,1) 100%) border-box",
+            "linear-gradient(var(--bevel-face,#2d2d2d), var(--bevel-face,#2d2d2d)) padding-box, linear-gradient(var(--bevel-angle, 180deg), rgba(255,255,255,0.65) 0%, rgba(255,255,255,0.08) 38%, rgba(0,0,0,1) 100%) border-box",
           boxShadow:
             "inset 0px -2px 2.6px 0px rgba(0,0,0,0.57), inset 0px 1px 1.7px 0px rgba(255,255,255,0.25)",
           animation: `bevel-button-spin ${speedMs}ms linear infinite`,

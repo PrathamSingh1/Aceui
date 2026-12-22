@@ -259,7 +259,7 @@ export function sync(dir = root, { check = false } = {}) {
   outputs.set(
     demos + "/registry-demos.generated.tsx",
     generated +
-      '"use client";\nimport dynamic from "next/dynamic";\nfunction Loading(){return <div className="size-5 animate-spin rounded-full border-2 border-neutral-700 border-t-transparent" />}\nexport const DEMO_COMPONENTS: Record<string,React.ComponentType> = {\n' +
+      '"use client";\nimport dynamic from "next/dynamic";\nfunction Loading(){return <div className="size-5 animate-spin rounded-full border-2 border-ring border-t-transparent" />}\nexport const DEMO_COMPONENTS: Record<string,React.ComponentType> = {\n' +
       loaders.join("\n") +
       "\n};\n",
   );
