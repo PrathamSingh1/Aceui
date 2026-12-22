@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import { SandpackCodeEditor, useSandpack } from "@codesandbox/sandpack-react";
 import {
   Check,
@@ -10,7 +9,6 @@ import {
   Minimize2,
   RefreshCw,
   History,
-  Shapes,
 } from "lucide-react";
 import type { Starter } from "./sample";
 import { Preview } from "./preview";
@@ -180,15 +178,6 @@ export function Playground({ starter }: { starter: Starter }) {
           </div>
         </div>
       </div>
-      {!full && (
-        <Link
-          href="/playground/experiments"
-          className="my-4 inline-flex items-center gap-2 text-sm font-medium text-neutral-500 hover:text-current"
-        >
-          <Shapes size={16} />
-          Explore canvas experiments →
-        </Link>
-      )}
       <dialog
         ref={dialog}
         className="m-auto w-[min(90vw,380px)] rounded-2xl bg-neutral-900 p-6 text-white backdrop:bg-black/60"
