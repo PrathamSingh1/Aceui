@@ -7,6 +7,7 @@ import {
   CollapsibleTrigger,
   CollapsibleContent,
 } from "@/components/ui/collapsible";
+import { TreeIndicator } from "./tree-indicator";
 
 export type Entry = { href: string; label: string; fresh?: boolean };
 
@@ -27,6 +28,9 @@ export function SidebarGroup({
   pathname,
   active,
 }: SidebarGroupProps) {
+  const activeIndex = items.findIndex((item) => item.href === pathname);
+
+  const hasActiveChild = activeIndex !== -1;
   return (
     <div className="relative">
       <Link
@@ -57,25 +61,33 @@ export function SidebarGroup({
             />
           </CollapsibleTrigger>
           <CollapsibleContent>
-            <ul className="mt-2 mr-2 ml-8 space-y-0.5 px-4 md:mx-0">
-              {items.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    aria-current={item.href === pathname ? "page" : undefined}
-                    href={item.href}
-                    title={item.label}
-                    className="text-muted-foreground hover:bg-sidebar-accent aria-[current=page]:bg-sidebar-accent aria-[current=page]:text-sidebar-accent-foreground flex min-h-7 items-center justify-between gap-2 rounded-lg px-2 py-1 aria-[current=page]:font-medium md:pr-4 md:pl-10"
-                  >
-                    <span className="truncate">{item.label}</span>
-                    {item.fresh && (
-                      <span className="bg-success/15 text-success rounded-md px-1.5 text-[10px] font-medium">
-                        New
-                      </span>
-                    )}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <div className="relative mt-2">
+              {/* code of line indicator */}
+              <TreeIndicator
+                activeIndex={activeIndex}
+                hasActiveChild={hasActiveChild}
+              ></TreeIndicator>
+              {/* subsection items of sidebar */}
+              <ul className="space-y-0.5">
+                {items.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      aria-current={item.href === pathname ? "page" : undefined}
+                      href={item.href}
+                      title={item.label}
+                      className="text-muted-foreground hover:bg-sidebar-accent aria-[current=page]:bg-sidebar-accent aria-[current=page]:text-sidebar-accent-foreground flex min-h-7 items-center justify-between gap-2 rounded-lg px-2 py-1 aria-[current=page]:font-medium md:pr-4 md:pl-10"
+                    >
+                      <span className="truncate">{item.label}</span>
+                      {item.fresh && (
+                        <span className="bg-success/15 text-success rounded-md px-1.5 text-[10px] font-medium">
+                          New
+                        </span>
+                      )}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </CollapsibleContent>
         </Collapsible>
       )}
