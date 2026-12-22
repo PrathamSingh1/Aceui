@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { AlignLeft } from "lucide-react";
+import { AlignLeft } from "@/components/icons/duotone";
 import { cn } from "@/lib/utils";
 
 const sections = ["Overview", "Preview", "Installation", "Usage", "Props"];

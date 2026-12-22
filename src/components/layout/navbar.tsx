@@ -1,14 +1,13 @@
 "use client";
 
+import { IconCommand, IconStar } from "@tabler/icons-react";
 import {
-  IconBook,
-  IconCommand,
-  IconComponents,
-  IconMoon,
-  IconSearch,
-  IconStar,
-  IconSun,
-} from "@tabler/icons-react";
+  BookOpen as IconBook,
+  Components as IconComponents,
+  Moon as IconMoon,
+  Search as IconSearch,
+  Sun as IconSun,
+} from "@/components/icons/duotone";
 import React, { useSyncExternalStore } from "react";
 import { GithubLogo } from "../icons/icons";
 import { useTheme } from "next-themes";

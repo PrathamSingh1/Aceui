@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Eye, Code2, Copy, Check, Maximize2, Minimize2 } from "lucide-react";
+import { Check, Maximize2, Minimize2 } from "lucide-react";
+import { Eye, Code2, Copy } from "@/components/icons/duotone";
 import { cn } from "@/lib/utils";
 import { CodeBlock } from "@/components/ui/code-block";
 

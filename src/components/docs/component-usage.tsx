@@ -1,6 +1,7 @@
 "use client";
 
-import { Check, Copy } from "lucide-react";
+import { Check } from "lucide-react";
+import { Copy } from "@/components/icons/duotone";
 import React, { useState } from "react";
 
 interface ComponentUsageProps {

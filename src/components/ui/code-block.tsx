@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Check, Copy } from "lucide-react";
+import { Check } from "lucide-react";
+import { Copy } from "@/components/icons/duotone";
 import { codeToHtml } from "shiki";
 import { cn } from "@/lib/utils";
 

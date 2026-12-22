@@ -3,13 +3,13 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { SandpackCodeEditor, useSandpack } from "@codesandbox/sandpack-react";
 import {
   Check,
-  Copy,
   ListOrdered,
   Maximize2,
   Minimize2,
   RefreshCw,
   History,
 } from "lucide-react";
+import { Copy } from "@/components/icons/duotone";
 import type { Starter } from "./sample";
 import { Preview } from "./preview";
 const tools =
@@ -61,18 +61,16 @@ export function Playground({ starter }: { starter: Starter }) {
     setRestart((v) => v + 1);
   }
   return (
-    <section
-      className={full ? "fixed inset-0 z-[90] bg-code p-2" : "w-full"}
-    >
+    <section className={full ? "bg-code fixed inset-0 z-[90] p-2" : "w-full"}>
       <div
         className={
-          "flex flex-col overflow-hidden rounded-2xl border border-border bg-code text-foreground " +
+          "border-border bg-code text-foreground flex flex-col overflow-hidden rounded-2xl border " +
           (full
             ? "h-full"
             : "h-[620px] lg:h-[clamp(520px,calc(100dvh-210px),680px)]")
         }
       >
-        <header className="flex min-h-12 shrink-0 items-center gap-0.5 border-b border-border px-3 sm:px-5">
+        <header className="border-border flex min-h-12 shrink-0 items-center gap-0.5 border-b px-3 sm:px-5">
           <h1 className="mr-auto text-[13px] font-semibold tracking-tight sm:text-sm">
             Code Playground
           </h1>
@@ -153,7 +151,7 @@ export function Playground({ starter }: { starter: Starter }) {
               aria-valuemax={75}
               aria-valuenow={Math.round(split)}
               tabIndex={0}
-              className="hidden cursor-col-resize touch-none items-center justify-center bg-surface hover:bg-code-highlight focus-visible:bg-code-highlight @min-[44rem]:flex"
+              className="bg-surface hover:bg-code-highlight focus-visible:bg-code-highlight hidden cursor-col-resize touch-none items-center justify-center @min-[44rem]:flex"
               onDoubleClick={() => setSplit(50)}
               onKeyDown={(e) => {
                 if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
@@ -170,7 +168,7 @@ export function Playground({ starter }: { starter: Starter }) {
                 resize(((e.clientX - rect.left) * 100) / rect.width);
               }}
             >
-              <span className="h-8 w-0.5 rounded-full bg-ring" />
+              <span className="bg-ring h-8 w-0.5 rounded-full" />
             </div>
             <div className="min-h-0 min-w-0">
               <Preview key={restart} files={files} />
@@ -180,16 +178,16 @@ export function Playground({ starter }: { starter: Starter }) {
       </div>
       <dialog
         ref={dialog}
-        className="m-auto w-[min(90vw,380px)] rounded-2xl bg-surface p-6 text-foreground backdrop:bg-overlay/60"
+        className="bg-surface text-foreground backdrop:bg-overlay/60 m-auto w-[min(90vw,380px)] rounded-2xl p-6"
       >
         <h2 className="font-semibold">Reset all files?</h2>
-        <p className="my-3 text-sm text-muted-foreground">
+        <p className="text-muted-foreground my-3 text-sm">
           Your edits will be replaced by the original example.
         </p>
         <form method="dialog" className="flex justify-end gap-4 text-sm">
           <button className="cursor-pointer">Cancel</button>
           <button
-            className="cursor-pointer rounded-lg bg-primary px-3 py-2 text-primary-foreground"
+            className="bg-primary text-primary-foreground cursor-pointer rounded-lg px-3 py-2"
             onClick={reset}
           >
             Reset files

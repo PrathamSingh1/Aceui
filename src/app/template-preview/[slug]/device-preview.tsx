@@ -7,10 +7,9 @@ import {
   Tablet,
   Smartphone,
   ExternalLink,
-  Sun,
-  Moon,
   ShoppingBag,
 } from "lucide-react";
+import { Sun, Moon } from "@/components/icons/duotone";
 
 const devices = [
   { id: "desktop", label: "Desktop", icon: Monitor },
@@ -72,7 +71,7 @@ export function DevicePreview({
         <iframe
           src={source}
           title={title + " live preview"}
-          className="absolute top-0 left-1/2 max-w-none origin-top-left border-0 bg-popover shadow-xl"
+          className="bg-popover absolute top-0 left-1/2 max-w-none origin-top-left border-0 shadow-xl"
           style={{
             width,
             height: 100 / scale + "%",
@@ -83,27 +82,27 @@ export function DevicePreview({
       <nav
         aria-label="Preview controls"
         data-dev={process.env.NODE_ENV === "development" ? "" : undefined}
-        className="absolute max-sm:data-dev:bottom-[max(76px,env(safe-area-inset-bottom))] bottom-[max(12px,env(safe-area-inset-bottom))] left-1/2 flex max-w-[calc(100%-12px)] -translate-x-1/2 items-center gap-1 rounded-full border border-border bg-surface p-1.5 text-xs font-medium whitespace-nowrap text-foreground shadow-xl sm:gap-2 sm:px-3"
+        className="border-border bg-surface text-foreground absolute bottom-[max(12px,env(safe-area-inset-bottom))] left-1/2 flex max-w-[calc(100%-12px)] -translate-x-1/2 items-center gap-1 rounded-full border p-1.5 text-xs font-medium whitespace-nowrap shadow-xl max-sm:data-dev:bottom-[max(76px,env(safe-area-inset-bottom))] sm:gap-2 sm:px-3"
       >
         <Link
           href={back}
           aria-label={"Back to " + title}
           title={title}
-          className="flex h-9 shrink-0 items-center gap-2 px-2 text-muted-foreground hover:text-foreground"
+          className="text-muted-foreground hover:text-foreground flex h-9 shrink-0 items-center gap-2 px-2"
         >
           <ArrowLeft size={16} />
           <span className="hidden max-w-36 truncate lg:block">{title}</span>
         </Link>
         <span
           aria-live="polite"
-          className="hidden border-l border-border px-3 text-foreground tabular-nums sm:block"
+          className="border-border text-foreground hidden border-l px-3 tabular-nums sm:block"
         >
           {width} px
         </span>
         <div
           role="group"
           aria-label="Device"
-          className="flex rounded-full bg-muted p-0.5"
+          className="bg-muted flex rounded-full p-0.5"
         >
           {devices.map(({ id, label, icon: Icon }) => (
             <button
@@ -141,7 +140,7 @@ export function DevicePreview({
           href={checkout || back}
           aria-label={checkout ? "Buy Now" : "Template details"}
           title={checkout ? "Buy Now" : "Template details"}
-          className="flex h-9 shrink-0 items-center gap-2 rounded-full bg-gradient-to-b from-brand-highlight to-brand px-3 text-brand-foreground shadow-[inset_0_1px_2px_#ffffff55]"
+          className="from-brand-highlight to-brand text-brand-foreground flex h-9 shrink-0 items-center gap-2 rounded-full bg-gradient-to-b px-3 shadow-[inset_0_1px_2px_#ffffff55]"
         >
           <ShoppingBag size={15} />
           <span className="hidden sm:inline">

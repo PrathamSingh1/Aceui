@@ -1,7 +1,8 @@
 "use client";
 import { useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Copy, Code2 } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { Copy, Code2 } from "@/components/icons/duotone";
 import type { ComponentItem } from "@/lib/components-catalog";
 import { getShadcnAddCommand, type PackageManager } from "@/lib/registry";
 import { DemoRenderer } from "@/components/docs/demo-renderer";

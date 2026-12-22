@@ -6,14 +6,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { COMPONENT_CATEGORIES } from "@/lib/components-catalog";
+import { ChevronDown } from "lucide-react";
 import {
-  ChevronDown,
   Download,
   MousePointerClick,
   Shapes,
   Blocks,
   PanelsTopLeft,
-} from "lucide-react";
+} from "@/components/icons/duotone";
 
 const docsNav = [
   { label: "Install Next.js", href: "/docs/install-nextjs" },

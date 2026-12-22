@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Copy, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
+import { Copy } from "@/components/icons/duotone";
 import { useRef, useState } from "react";
 import { DemoRenderer } from "@/components/docs/demo-renderer";
 import type { PlaygroundEntry } from "./catalog";

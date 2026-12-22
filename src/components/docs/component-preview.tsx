@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Code2, Eye, Copy, Check, Maximize2 } from "lucide-react";
+import { Check, Maximize2 } from "lucide-react";
+import { Code2, Eye, Copy } from "@/components/icons/duotone";
 import { cn } from "@/lib/utils";
 
 interface ComponentPreviewProps {

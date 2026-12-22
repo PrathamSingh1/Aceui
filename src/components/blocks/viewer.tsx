@@ -1,13 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
-import {
-  Maximize,
-  Minimize,
-  LockKeyhole,
-  PanelsTopLeft,
-  ExternalLink,
-  Link2,
-} from "lucide-react";
+import { Maximize, Minimize, ExternalLink, Link2 } from "lucide-react";
+import { LockKeyhole, PanelsTopLeft } from "@/components/icons/duotone";
 export function Viewer({ slug, title }: { slug: string; title: string }) {
   const [expanded, setExpanded] = useState(false);
   const [message, setMessage] = useState("");
@@ -33,16 +27,16 @@ export function Viewer({ slug, title }: { slug: string; title: string }) {
         (expanded ? "fixed inset-0 z-[80]" : "h-[75dvh] lg:h-full")
       }
     >
-      <div className="flex min-h-14 flex-wrap items-center gap-2 border-b border-border px-3 text-xs font-medium sm:px-5 sm:text-sm">
-        <div className="flex items-center rounded-lg bg-surface p-1">
-          <span className="flex items-center gap-2 rounded-md bg-background px-2 py-1 shadow">
+      <div className="border-border flex min-h-14 flex-wrap items-center gap-2 border-b px-3 text-xs font-medium sm:px-5 sm:text-sm">
+        <div className="bg-surface flex items-center rounded-lg p-1">
+          <span className="bg-background flex items-center gap-2 rounded-md px-2 py-1 shadow">
             <PanelsTopLeft size={14} />
             Preview
           </span>
           <button
             disabled
             title="Paid access required"
-            className="flex items-center gap-1 px-2 text-muted-foreground"
+            className="text-muted-foreground flex items-center gap-1 px-2"
           >
             <LockKeyhole size={13} />
             Code
@@ -51,7 +45,7 @@ export function Viewer({ slug, title }: { slug: string; title: string }) {
         <button
           disabled
           title="Paid access required"
-          className="ml-auto hidden items-center gap-2 rounded-lg bg-surface px-3 py-2 text-muted-foreground sm:flex"
+          className="bg-surface text-muted-foreground ml-auto hidden items-center gap-2 rounded-lg px-3 py-2 sm:flex"
         >
           <LockKeyhole size={13} />
           Copy prompt
@@ -73,13 +67,13 @@ export function Viewer({ slug, title }: { slug: string; title: string }) {
         </a>
         <button
           aria-label={expanded ? "Exit fullscreen" : "Fullscreen preview"}
-          className="cursor-pointer rounded-lg bg-surface p-2"
+          className="bg-surface cursor-pointer rounded-lg p-2"
           onClick={() => setExpanded(!expanded)}
         >
           {expanded ? <Minimize size={16} /> : <Maximize size={16} />}
         </button>
       </div>
-      <div className="m-3 flex min-h-0 flex-1 rounded-2xl border border-border bg-surface p-2 sm:mx-6 sm:p-4">
+      <div className="border-border bg-surface m-3 flex min-h-0 flex-1 rounded-2xl border p-2 sm:mx-6 sm:p-4">
         <iframe className="w-full rounded-xl" title={title} src={url} />
       </div>
     </section>

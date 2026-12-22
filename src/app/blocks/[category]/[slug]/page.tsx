@@ -3,7 +3,8 @@ import { collections, getCollection } from "@/lib/blocks";
 import { Thumbnail } from "@/components/blocks/thumbnail";
 import { Viewer } from "@/components/blocks/viewer";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, X, LockKeyhole } from "lucide-react";
+import { ArrowLeft, ArrowRight, X } from "lucide-react";
+import { LockKeyhole } from "@/components/icons/duotone";
 export function generateStaticParams() {
   return collections.flatMap((group) =>
     group.items.map((item) => ({ category: group.slug, slug: item.slug })),
